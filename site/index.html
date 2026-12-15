@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Python in 2026</title>
-<meta name="description" content="The 2019 Python stack and the 2026 stack, benchmarked on the same jobs on one laptop: installs, linting, type checks, a 10-million-row query and data validation. Plus a map of where uv, ruff, Pydantic, FastAPI and DuckDB sit.">
+<meta name="description" content="The 2019 Python stack and the 2026 stack, benchmarked on the same jobs on one laptop: installs, linting, type checks, a 10-million-row query and data validation. Plus a map of where uv, ruff, Pydantic, FastAPI and DuckDB fit.">
 <link rel="canonical" href="https://ai.rhyslindmark.com/python">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -71,7 +71,6 @@ nav.toc a:hover{color:var(--ink)}
 .tile .t{font-weight:700;font-size:15px;line-height:1.3;margin-top:3px}
 .tile .w{font-size:13px;color:var(--mute);margin-top:3px;line-height:1.3}
 .tile.ch{background:light-dark(#fff6cf,#2e2a12);box-shadow:inset 0 0 0 1.5px light-dark(#e8c21f,#8a7414)}
-.tile.duck{box-shadow:inset 0 0 0 2.5px var(--blue2)}
 .app{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,.8fr) 34px minmax(0,1fr) 34px minmax(0,1.15fr);align-items:stretch}
 .col{display:grid;gap:10px;align-content:start}
 .col>h4{margin:0 0 2px;font-size:14px;font-weight:700}
@@ -82,14 +81,6 @@ nav.toc a:hover{color:var(--ink)}
 .gate{display:grid}
 .gatecap{font-size:13px;color:var(--mute);margin-top:8px}
 
-.duckbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;margin-top:8px;align-items:center}
-.flow{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);gap:10px 0;align-items:center;font-size:14px}
-.node{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);line-height:1.35}
-.node b{display:block;font-size:15px}
-.node.hl{border-color:var(--blue2);box-shadow:0 0 0 3px light-dark(#dbe8f5,#16304d)}
-.edge{text-align:center;font-size:12.5px;color:var(--mute);line-height:1.2;padding:0 4px}
-.edge.l:before,.edge.r:before{display:block;font-size:18px}
-.edge.l:before{content:"←"}.edge.r:before{content:"→"}
 
 /* consolidation */
 .merge{display:grid;gap:12px}
@@ -146,7 +137,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
 footer .wrap{display:flex;gap:10px 22px;flex-wrap:wrap;justify-content:space-between}
 
 @media (max-width:980px){
- .hero .wrap,.twocol,.duckbox{grid-template-columns:minmax(0,1fr)}
+ .hero .wrap,.twocol{grid-template-columns:minmax(0,1fr)}
  .app{grid-template-columns:minmax(0,1fr)}
  .arrow{transform:rotate(90deg);height:30px}
  .benches,.idioms,.method .cols{grid-template-columns:minmax(0,1fr)}
@@ -154,8 +145,6 @@ footer .wrap{display:flex;gap:10px 22px;flex-wrap:wrap;justify-content:space-bet
 @media (max-width:700px){
  .trees,.code{grid-template-columns:minmax(0,1fr)}
  .task{grid-template-columns:minmax(0,1fr)}
- .flow{grid-template-columns:minmax(0,1fr)}
- .edge.r:before{content:"↓"}.edge.l:before{content:"↑"}.flow .sp{display:none}
  .mrow{grid-template-columns:minmax(0,1fr);gap:6px}
  .row{grid-template-columns:minmax(0,1fr);gap:2px}
  .id{grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr)}
@@ -197,20 +186,6 @@ footer .wrap{display:flex;gap:10px 22px;flex-wrap:wrap;justify-content:space-bet
     <div class="col gate"><h4>Checked at the edge</h4><div id="cgate" class="gate"></div><div class="gatecap">Everything that crosses this line becomes a typed object, or a clear error.</div></div><div class="arrow" aria-hidden="true">→</div>
     <div class="col" id="ccore"><h4>Your code</h4></div><div class="arrow" aria-hidden="true">→</div>
     <div class="col" id="cout"><h4>Goes out</h4></div>
-   </div>
-  </div>
-
-  <div class="duckbox">
-   <div>
-    <h3 style="font-size:24px">So where does DuckDB sit?</h3>
-    <p>Beside your main database, not in place of it. Postgres takes the app's live writes one row at a time. DuckDB answers questions over millions of rows. It runs inside your Python process like SQLite: no server, no import step. It queries Parquet and CSV files where they already sit, and Polars does the same job as a dataframe library.</p>
-    <p class="mute small">In the benchmark below, DuckDB on Parquet answered a 10-million-row group-by in <b id="duckt"></b> using <b id="duckm"></b> of memory; pandas on CSV took <b id="pdt"></b> and <b id="pdm"></b>.</p>
-   </div>
-   <div class="flow" aria-label="Data flow: the app writes to Postgres, events are exported to Parquet files, DuckDB reads those files in-process for dashboards and analysis">
-    <div class="node"><b>Your app</b>FastAPI + Pydantic</div><div class="edge r">writes rows</div><div class="node"><b>Postgres</b>via SQLAlchemy 2.0</div>
-    <div class="node"><b>Dashboards, notebooks, /stats</b>ask big questions</div><div class="edge l">answers in-process</div><div class="node hl"><b>DuckDB or Polars</b>inside Python, no server</div>
-    <div class="sp"></div><div class="sp"></div><div class="edge">↑ reads files directly</div>
-    <div class="sp"></div><div class="sp"></div><div class="node"><b>Parquet files</b>exports, logs, events (disk or S3)</div>
    </div>
   </div>
  </div>
@@ -344,7 +319,7 @@ const CORE = [
 ];
 const OUT = [
  ['Live database, writes', 'raw SQL, SQLAlchemy 1.x', 'SQLAlchemy 2.0 + Alembic → Postgres'],
- ['Analytics over many rows', 'pandas + CSV', 'DuckDB / Polars on Parquet', 'duck'],
+ ['Analytics over many rows', 'pandas + CSV', 'DuckDB / Polars on Parquet'],
  ['Calling other APIs', 'requests', 'httpx, sync and async'],
  ['Calling LLMs', 'nothing yet', 'Pydantic AI, instructor'],
  ['Logs', 'print(), logging', 'structlog, JSON lines'],
@@ -365,8 +340,6 @@ const draw = y => {
 };
 $('y19').onclick = () => draw(19); $('y26').onclick = () => draw(26);
 draw(26);
-$('duckt').textContent = sec(F['duckdb/parquet'].median_s); $('duckm').textContent = gb(F['duckdb/parquet'].peak_mb);
-$('pdt').textContent = sec(F['pandas/csv'].median_s); $('pdm').textContent = gb(F['pandas/csv'].peak_mb);
 
 /* consolidation */
 $('merge').innerHTML = [
