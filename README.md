@@ -17,6 +17,29 @@ Live page: **https://ai.rhyslindmark.com/python**
 Apple M1 Pro, 16 GB, 2026-12-14. Medians of repeated runs; every raw run is in
 [`results/`](results/). Your numbers will differ; the ratios should be close.
 
+## Beyond speed
+
+Measured on the two sample apps by `bench/differences.py` (raw output in
+[`results/differences.json`](results/differences.json)):
+
+| What | 2019 app | 2026 app |
+|---|---|---|
+| 9 seeded mistakes caught by the project's own checks before running | 1 (flake8 + mypy) | 8 (ruff + ty) |
+| ...caught by nothing, not even the tests | 1 | 0 |
+| 11 bad requests accepted | 4 (7.9 stored as 7, "ada@" taken as an email) | 1 (`user_id: true` stored as 1; strict mode rejects it) |
+| Rejections that echo the bad value | 0 of 7 | 10 of 10 |
+| sha256 hashes in the lockfile | 0 (pip-compile defaults) | 182 (uv.lock) |
+
+The 2019 code has no type hints, as was typical, and mypy skips functions
+without hints by default; hints would close part of that gap.
+
+The same script reads what each tool is built on from the installed packages:
+pandas → NumPy (C/C++, Cython); Polars → Arrow columns → Rust (150 MB, and an
+Arrow export shares its memory); Flask → Werkzeug → WSGI; FastAPI → Starlette →
+ASGI, with Pydantic's checks in Rust (pydantic-core); pip and flake8 are plain
+Python; black, isort and mypy are Python compiled with mypyc; uv, ruff and ty are
+Rust binaries.
+
 ## What's here
 
 - `bench/` — the harness. One script per benchmark, `run_all.py` runs them all.

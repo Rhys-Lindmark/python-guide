@@ -1,0 +1,818 @@
+{
+  "machine": {
+    "cpu": "Apple M1 Pro",
+    "cores": 8,
+    "ram_gb": 16,
+    "os": "Darwin 15.8.4",
+    "python_for_envs": "Python 3.12.16",
+    "date": "2026-12-15"
+  },
+  "bugs": [
+    {
+      "mistake": "Misspelled a variable name",
+      "old": {
+        "caught_by": "checks",
+        "messages": [
+          "orders/app.py: F821 undefined name 'ORDRES'"
+        ],
+        "tests_failed": true
+      },
+      "new": {
+        "caught_by": "checks",
+        "messages": [
+          "src/orders/app.py: F821 Undefined name `ORDRES`",
+          "src/orders/app.py: error[unresolved-reference] Name `ORDRES` used when not defined"
+        ],
+        "tests_failed": true
+      }
+    },
+    {
+      "mistake": "Misspelled a field name",
+      "old": {
+        "caught_by": "tests",
+        "messages": [],
+        "tests_failed": true
+      },
+      "new": {
+        "caught_by": "checks",
+        "messages": [
+          "src/orders/app.py: error[missing-attribute] Object of type `Order` has no attribute `idd`"
+        ],
+        "tests_failed": true
+      }
+    },
+    {
+      "mistake": "Forgot a field can be missing (email is optional)",
+      "old": {
+        "caught_by": "tests",
+        "messages": [],
+        "tests_failed": true
+      },
+      "new": {
+        "caught_by": "checks",
+        "messages": [
+          "src/orders/app.py: error[missing-union-attribute] Attribute `split` is not defined on `None` in union `str | None`"
+        ],
+        "tests_failed": true
+      }
+    },
+    {
+      "mistake": "Passed a number where a file path belongs",
+      "old": {
+        "caught_by": "tests",
+        "messages": [],
+        "tests_failed": true
+      },
+      "new": {
+        "caught_by": "checks",
+        "messages": [
+          "src/orders/app.py: error[invalid-argument-type] Argument to function `revenue_by_category` is incorrect: Expected `str`, found `float`"
+        ],
+        "tests_failed": true
+      }
+    },
+    {
+      "mistake": "Returned the id instead of the order",
+      "old": {
+        "caught_by": "tests",
+        "messages": [],
+        "tests_failed": true
+      },
+      "new": {
+        "caught_by": "checks",
+        "messages": [
+          "src/orders/app.py: error[invalid-explicit-return] Return type does not match returned value: expected `Order`, found `int`"
+        ],
+        "tests_failed": true
+      }
+    },
+    {
+      "mistake": "Bad default for a setting (text where a number belongs)",
+      "old": {
+        "caught_by": "tests",
+        "messages": [],
+        "tests_failed": true
+      },
+      "new": {
+        "caught_by": "checks",
+        "messages": [
+          "src/orders/config.py: error[invalid-assignment] Object of type `Literal[\"10k\"]` is not assignable to `float`"
+        ],
+        "tests_failed": true
+      }
+    },
+    {
+      "mistake": "Called a method that doesn't exist",
+      "old": {
+        "caught_by": "tests",
+        "messages": [],
+        "tests_failed": true
+      },
+      "new": {
+        "caught_by": "checks",
+        "messages": [
+          "src/orders/stats.py: error[missing-attribute] Object of type `DuckDBPyConnection` has no attribute `fetch_all`"
+        ],
+        "tests_failed": true
+      }
+    },
+    {
+      "mistake": "Misspelled a column in the query",
+      "old": {
+        "caught_by": "tests",
+        "messages": [],
+        "tests_failed": true
+      },
+      "new": {
+        "caught_by": "tests",
+        "messages": [],
+        "tests_failed": true
+      }
+    },
+    {
+      "mistake": "Wrong argument in code no test covers (the CLI)",
+      "old": {
+        "caught_by": "nothing",
+        "messages": [],
+        "tests_failed": false
+      },
+      "new": {
+        "caught_by": "checks",
+        "messages": [
+          "src/orders/cli.py: error[invalid-argument-type] Argument to function `revenue_by_category` is incorrect: Expected `str`, found `int`"
+        ],
+        "tests_failed": false
+      }
+    }
+  ],
+  "bad_input": [
+    {
+      "input": "user_id with a fraction",
+      "body": {
+        "user_id": 7.9,
+        "category": "books",
+        "amount": 5
+      },
+      "old": {
+        "status": 201,
+        "json": {
+          "amount": 5.0,
+          "category": "books",
+          "created": "2026-12-15T20:15:57.690165",
+          "email": null,
+          "id": 1,
+          "user_id": 7
+        }
+      },
+      "new": {
+        "status": 422,
+        "json": {
+          "detail": [
+            {
+              "type": "int_from_float",
+              "loc": [
+                "body",
+                "user_id"
+              ],
+              "msg": "Input should be a valid integer, got a number with a fractional part",
+              "input": 7.9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": "user_id is true",
+      "body": {
+        "user_id": true,
+        "category": "books",
+        "amount": 5
+      },
+      "old": {
+        "status": 201,
+        "json": {
+          "amount": 5.0,
+          "category": "books",
+          "created": "2026-12-15T20:15:57.690621",
+          "email": null,
+          "id": 2,
+          "user_id": 1
+        }
+      },
+      "new": {
+        "status": 201,
+        "json": {
+          "user_id": 1,
+          "category": "books",
+          "amount": 5.0,
+          "email": null,
+          "created": "2026-12-15T20:15:58.580634Z",
+          "id": 1
+        }
+      }
+    },
+    {
+      "input": "email with nothing after @",
+      "body": {
+        "user_id": 7,
+        "category": "books",
+        "amount": 5,
+        "email": "ada@"
+      },
+      "old": {
+        "status": 201,
+        "json": {
+          "amount": 5.0,
+          "category": "books",
+          "created": "2026-12-15T20:15:57.690823",
+          "email": "ada@",
+          "id": 3,
+          "user_id": 7
+        }
+      },
+      "new": {
+        "status": 422,
+        "json": {
+          "detail": [
+            {
+              "type": "value_error",
+              "loc": [
+                "body",
+                "email"
+              ],
+              "msg": "value is not a valid email address: There must be something after the @-sign.",
+              "input": "ada@",
+              "ctx": {
+                "reason": "There must be something after the @-sign."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": "email with no domain dot",
+      "body": {
+        "user_id": 7,
+        "category": "books",
+        "amount": 5,
+        "email": "ada@example"
+      },
+      "old": {
+        "status": 201,
+        "json": {
+          "amount": 5.0,
+          "category": "books",
+          "created": "2026-12-15T20:15:57.690986",
+          "email": "ada@example",
+          "id": 4,
+          "user_id": 7
+        }
+      },
+      "new": {
+        "status": 422,
+        "json": {
+          "detail": [
+            {
+              "type": "value_error",
+              "loc": [
+                "body",
+                "email"
+              ],
+              "msg": "value is not a valid email address: The part after the @-sign is not valid. It should have a period.",
+              "input": "ada@example",
+              "ctx": {
+                "reason": "The part after the @-sign is not valid. It should have a period."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": "amount is not a number (NaN)",
+      "body": {
+        "user_id": 7,
+        "category": "books",
+        "amount": "NaN"
+      },
+      "old": {
+        "status": 422,
+        "json": {
+          "errors": {
+            "amount": "must be between 0 and 10000.0"
+          }
+        }
+      },
+      "new": {
+        "status": 422,
+        "json": {
+          "detail": [
+            {
+              "type": "less_than_equal",
+              "loc": [
+                "body",
+                "amount"
+              ],
+              "msg": "Input should be less than or equal to 10000",
+              "input": "NaN",
+              "ctx": {
+                "le": 10000.0
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": "created is not a real date",
+      "body": {
+        "user_id": 7,
+        "category": "books",
+        "amount": 5,
+        "created": "2026-02-30T10:00:00"
+      },
+      "old": {
+        "status": 422,
+        "json": {
+          "errors": {
+            "created": "must be an ISO 8601 datetime"
+          }
+        }
+      },
+      "new": {
+        "status": 422,
+        "json": {
+          "detail": [
+            {
+              "type": "datetime_from_date_parsing",
+              "loc": [
+                "body",
+                "created"
+              ],
+              "msg": "Input should be a valid datetime or date, day value is outside expected range",
+              "input": "2026-02-30T10:00:00",
+              "ctx": {
+                "error": "day value is outside expected range"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": "category in the wrong case",
+      "body": {
+        "user_id": 7,
+        "category": "Books",
+        "amount": 5
+      },
+      "old": {
+        "status": 422,
+        "json": {
+          "errors": {
+            "category": "must be one of ['books', 'games', 'music', 'tools']"
+          }
+        }
+      },
+      "new": {
+        "status": 422,
+        "json": {
+          "detail": [
+            {
+              "type": "literal_error",
+              "loc": [
+                "body",
+                "category"
+              ],
+              "msg": "Input should be 'books', 'games', 'music' or 'tools'",
+              "input": "Books",
+              "ctx": {
+                "expected": "'books', 'games', 'music' or 'tools'"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": "amount over the limit",
+      "body": {
+        "user_id": 7,
+        "category": "books",
+        "amount": 10001
+      },
+      "old": {
+        "status": 422,
+        "json": {
+          "errors": {
+            "amount": "must be between 0 and 10000.0"
+          }
+        }
+      },
+      "new": {
+        "status": 422,
+        "json": {
+          "detail": [
+            {
+              "type": "less_than_equal",
+              "loc": [
+                "body",
+                "amount"
+              ],
+              "msg": "Input should be less than or equal to 10000",
+              "input": 10001,
+              "ctx": {
+                "le": 10000.0
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": "empty object",
+      "body": {},
+      "old": {
+        "status": 422,
+        "json": {
+          "errors": {
+            "amount": "must be a number",
+            "category": "must be one of ['books', 'games', 'music', 'tools']",
+            "user_id": "must be an integer"
+          }
+        }
+      },
+      "new": {
+        "status": 422,
+        "json": {
+          "detail": [
+            {
+              "type": "missing",
+              "loc": [
+                "body",
+                "user_id"
+              ],
+              "msg": "Field required",
+              "input": {}
+            },
+            {
+              "type": "missing",
+              "loc": [
+                "body",
+                "category"
+              ],
+              "msg": "Field required",
+              "input": {}
+            },
+            {
+              "type": "missing",
+              "loc": [
+                "body",
+                "amount"
+              ],
+              "msg": "Field required",
+              "input": {}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": "a list, not an object",
+      "body": [
+        {
+          "user_id": 7
+        }
+      ],
+      "old": {
+        "status": 422,
+        "json": {
+          "errors": {
+            "__root__": "expected an object"
+          }
+        }
+      },
+      "new": {
+        "status": 422,
+        "json": {
+          "detail": [
+            {
+              "type": "model_attributes_type",
+              "loc": [
+                "body"
+              ],
+              "msg": "Input should be a valid dictionary or object to extract fields from",
+              "input": [
+                {
+                  "user_id": 7
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input": "not JSON at all",
+      "body": null,
+      "old": {
+        "status": 422,
+        "json": {
+          "errors": {
+            "__root__": "expected an object"
+          }
+        }
+      },
+      "new": {
+        "status": 422,
+        "json": {
+          "detail": [
+            {
+              "type": "model_attributes_type",
+              "loc": [
+                "body"
+              ],
+              "msg": "Input should be a valid dictionary or object to extract fields from",
+              "input": "hello"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "lockfile": {
+    "old": {
+      "files": [
+        "requirements.txt",
+        "requirements-dev.txt"
+      ],
+      "pins": 50,
+      "hashes": 0,
+      "records_python": false
+    },
+    "new": {
+      "files": [
+        "uv.lock"
+      ],
+      "pins": 34,
+      "hashes": 182,
+      "records_python": true
+    }
+  },
+  "layers": {
+    "pip": {
+      "version": "26.3",
+      "requires": [],
+      "python_lines": 152001,
+      "native_mb": 0.0,
+      "native_by_kind_mb": {}
+    },
+    "pandas": {
+      "version": "3.1.2",
+      "requires": [
+        "numpy",
+        "python-dateutil",
+        "tzdata"
+      ],
+      "python_lines": 710712,
+      "native_mb": 18.5,
+      "native_by_kind_mb": {
+        "Cython (Python-like, compiled to C)": 18.2,
+        "C": 0.3
+      }
+    },
+    "numpy": {
+      "version": "2.5.5",
+      "requires": [],
+      "python_lines": 244292,
+      "native_mb": 8.0,
+      "native_by_kind_mb": {
+        "C++": 4.3,
+        "Cython (Python-like, compiled to C)": 2.8,
+        "C": 0.9
+      }
+    },
+    "pyarrow": {
+      "version": "26.0.1",
+      "requires": [],
+      "python_lines": 79853,
+      "native_mb": 119.6,
+      "native_by_kind_mb": {
+        "C++": 102.2,
+        "Cython (Python-like, compiled to C)": 17.4
+      }
+    },
+    "flask": {
+      "version": "3.1.3",
+      "requires": [
+        "blinker",
+        "click",
+        "importlib-metadata",
+        "itsdangerous",
+        "jinja2",
+        "markupsafe",
+        "werkzeug"
+      ],
+      "python_lines": 9199,
+      "native_mb": 0.0,
+      "native_by_kind_mb": {}
+    },
+    "werkzeug": {
+      "version": "3.1.9",
+      "requires": [
+        "markupsafe"
+      ],
+      "python_lines": 21687,
+      "native_mb": 0.0,
+      "native_by_kind_mb": {}
+    },
+    "black": {
+      "version": "26.12.0",
+      "requires": [
+        "click",
+        "mypy-extensions",
+        "packaging",
+        "pathspec",
+        "platformdirs",
+        "pytokens"
+      ],
+      "python_lines": 20613,
+      "native_mb": 7.3,
+      "native_by_kind_mb": {
+        "Python compiled by mypyc": 7.3
+      }
+    },
+    "isort": {
+      "version": "9.0.2",
+      "requires": [
+        "mypy-extensions"
+      ],
+      "python_lines": 11521,
+      "native_mb": 5.3,
+      "native_by_kind_mb": {
+        "Python compiled by mypyc": 5.3
+      }
+    },
+    "flake8": {
+      "version": "7.5.0",
+      "requires": [
+        "mccabe",
+        "pycodestyle",
+        "pyflakes"
+      ],
+      "python_lines": 4747,
+      "native_mb": 0.0,
+      "native_by_kind_mb": {}
+    },
+    "mypy": {
+      "version": "2.4.1",
+      "requires": [
+        "ast-serialize",
+        "librt",
+        "mypy_extensions",
+        "pathspec",
+        "tomli",
+        "typing_extensions"
+      ],
+      "python_lines": 179404,
+      "native_mb": 52.3,
+      "native_by_kind_mb": {
+        "Python compiled by mypyc": 52.3
+      }
+    },
+    "polars": {
+      "version": "2.2.0",
+      "requires": [
+        "polars-runtime-32"
+      ],
+      "python_lines": 134903,
+      "native_mb": 0.0,
+      "native_by_kind_mb": {}
+    },
+    "polars_runtime_32": {
+      "version": "2.2.0",
+      "requires": [],
+      "python_lines": 8,
+      "native_mb": 149.8,
+      "native_by_kind_mb": {
+        "Rust": 149.8
+      }
+    },
+    "duckdb": {
+      "version": "2.0.1",
+      "requires": [],
+      "python_lines": 29266,
+      "native_mb": 51.0,
+      "native_by_kind_mb": {
+        "C++": 51.0
+      }
+    },
+    "fastapi": {
+      "version": "0.168.1",
+      "requires": [
+        "annotated-doc",
+        "anyio",
+        "opentelemetry-api",
+        "pydantic",
+        "starlette",
+        "typing-extensions",
+        "typing-inspection"
+      ],
+      "python_lines": 23948,
+      "native_mb": 0.0,
+      "native_by_kind_mb": {}
+    },
+    "starlette": {
+      "version": "1.10.0",
+      "requires": [
+        "anyio",
+        "typing-extensions"
+      ],
+      "python_lines": 7075,
+      "native_mb": 0.0,
+      "native_by_kind_mb": {}
+    },
+    "pydantic": {
+      "version": "2.14.4",
+      "requires": [
+        "annotated-types",
+        "pydantic-core",
+        "typing-extensions",
+        "typing-inspection"
+      ],
+      "python_lines": 46920,
+      "native_mb": 0.0,
+      "native_by_kind_mb": {}
+    },
+    "pydantic_core": {
+      "version": "2.50.5",
+      "requires": [
+        "typing-extensions"
+      ],
+      "python_lines": 5287,
+      "native_mb": 4.5,
+      "native_by_kind_mb": {
+        "Rust": 4.5
+      }
+    },
+    "ruff": {
+      "version": "0.17.7",
+      "requires": [],
+      "python_lines": 136,
+      "native_mb": 22.3,
+      "native_by_kind_mb": {
+        "Rust": 22.3
+      }
+    },
+    "ty": {
+      "version": "1.4.0",
+      "requires": [],
+      "python_lines": 134,
+      "native_mb": 30.9,
+      "native_by_kind_mb": {
+        "Rust": 30.9
+      }
+    },
+    "uvicorn": {
+      "version": "0.57.0",
+      "requires": [
+        "click",
+        "h11"
+      ],
+      "python_lines": 7659,
+      "native_mb": 0.0,
+      "native_by_kind_mb": {}
+    },
+    "uv": {
+      "version": "0.13.12",
+      "requires": [],
+      "python_lines": 0,
+      "native_mb": 32.5,
+      "native_by_kind_mb": {
+        "Rust": 32.5
+      }
+    }
+  },
+  "layer_facts": {
+    "polars_two_arrow_exports_share_memory": true,
+    "polars_arrow_and_numpy_views_share_memory": true,
+    "polars_has_arrow_c_stream": true,
+    "pandas_numeric_block_type": "numpy.ndarray",
+    "pandas_string_dtype": "str",
+    "pandas_string_storage": "pyarrow",
+    "fastapi_subclasses_starlette": true,
+    "fastapi_call_is_async": true,
+    "fastapi_call_params": [
+      "scope",
+      "receive",
+      "send"
+    ],
+    "flask_wsgi_params": [
+      "environ",
+      "start_response"
+    ],
+    "flask_call_is_async": false,
+    "flask_request_from": "werkzeug.wrappers.request"
+  }
+}
