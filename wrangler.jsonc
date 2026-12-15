@@ -2,6 +2,7 @@
   // Static site: site/index.html, mounted at https://ai.rhyslindmark.com/python
   // by the rhyslindmark-website proxy (functions/_middleware.js, AI_SITES).
   "name": "python-guide",
+  "account_id": "f53f66cf5f3fa18577e91e87b5100136", // personal account (rhyslindmark.workers.dev), not Roote
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./site" },
   "workers_dev": true
