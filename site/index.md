@@ -50,8 +50,10 @@ uv run --no-project python export.py                         # refresh results/a
 
 ## Deploy
 
-`npx wrangler deploy` publishes `site/` as the `python-guide` Worker, which the
+Every push to `main` deploys automatically: Cloudflare Workers Builds runs
+`npx wrangler deploy`, which publishes `site/` as the `python-guide` Worker. The
 [rhyslindmark-website](https://github.com/Rhys-Lindmark/rhyslindmark-website)
-proxy mounts at `/python`.
+proxy mounts it at `/python`. After a new benchmark run, `export.py` rewrites the
+page; commit and push, and it goes live.
 
 MIT licensed.
