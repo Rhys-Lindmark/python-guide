@@ -42,6 +42,19 @@ ASGI, with Pydantic's checks in Rust (pydantic-core); pip and flake8 are plain
 Python; black, isort and mypy are Python compiled with mypyc; uv, ruff and ty are
 Rust binaries.
 
+## Who's behind it
+
+[`results/ownership.json`](results/ownership.json) lists each tool's owner,
+license, funding and 2026 changes of hands, each with a primary source (checked
+2026-12-15). Headlines: OpenAI agreed to buy Astral (uv, ruff, ty) on 2026-03-19
+([OpenAI](https://openai.com/index/openai-to-acquire-astral),
+[Astral](https://astral.sh/blog/openai)); Amazon agreed to buy DuckLabs, the
+company behind DuckDB, on 2026-08-26, while the DuckDB project stays with its
+foundation under MIT ([Amazon](https://www.aboutamazon.com/news/company-news/aws-ducklabs)).
+Everything on the page is still permissively licensed. The 2019 stack was 11
+volunteer-run, 3 foundation and 1 company tool; the 2026 stack is 5 big-tech
+owned, 4 VC-backed, 5 volunteer and 1 foundation.
+
 ## What's here
 
 - `bench/` — the harness. One script per benchmark, `run_all.py` runs them all.

@@ -1,0 +1,1192 @@
+{
+  "checked": "2026-12-15",
+  "tools": {
+    "pip": {
+      "stack": "2019",
+      "owner_or_maintainer": "PyPA (Python Packaging Authority, volunteer group under PSF Code of Conduct)",
+      "license": "MIT",
+      "repo": "https://github.com/pypa/pip",
+      "funding": {
+        "category": "volunteers",
+        "note": "Volunteer maintainers; PSF provides surrounding infrastructure (PyPI) and has funded packaging work via grants in the past."
+      },
+      "paid_or_closed": "none found",
+      "changes_of_hands": "none found (has lived under pypa since the PyPA was formed)",
+      "sources": [
+        {
+          "url": "https://github.com/pypa/pip/blob/HEAD/LICENSE.txt",
+          "what_it_supports": "license text and copyright holder (read via GitHub API)",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://github.com/pypa/pip",
+          "what_it_supports": "repo owner pypa; README points to PSF Code of Conduct",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "pip-tools": {
+      "stack": "2019",
+      "owner_or_maintainer": "PyPA (moved from Jazzband in Nov 2026)",
+      "license": "BSD-3-Clause",
+      "repo": "https://github.com/pypa/pip-tools",
+      "funding": {
+        "category": "volunteers",
+        "note": "Volunteer maintainers (lead migration by @webknjaz)."
+      },
+      "paid_or_closed": "none found",
+      "changes_of_hands": [
+        {
+          "date": "2026-03-14",
+          "event": "Jazzband announced it is sunsetting (AI-spam PRs, no trusted publishing); projects to be transferred June-Dec 2026"
+        },
+        {
+          "date": "2026-11-16",
+          "event": "pip-tools 7.7.0 release notes: 'pip-tools has moved from Jazzband to PyPA'; repo now github.com/pypa/pip-tools, docs pip-tools.pypa.io"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/pypa/pip-tools/blob/HEAD/LICENSE",
+          "what_it_supports": "license text and copyright holder (read via GitHub API)",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://github.com/pypa/pip-tools/releases/tag/v7.7.0",
+          "what_it_supports": "move from Jazzband to PyPA",
+          "date_published": "2026-11-16",
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://jazzband.co/news/2026/03/14/sunsetting-jazzband",
+          "what_it_supports": "Jazzband sunset announcement and reasons",
+          "date_published": "2026-03-14",
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://jazzband.co/news/2026/03/14/wind-down-plan",
+          "what_it_supports": "Jazzband wind-down timeline (transfers Jun-Dec 2026, archive early 2027)",
+          "date_published": "2026-03-14",
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "virtualenv": {
+      "stack": "2019",
+      "owner_or_maintainer": "PyPA",
+      "license": "MIT",
+      "repo": "https://github.com/pypa/virtualenv",
+      "funding": {
+        "category": "volunteers",
+        "note": "Volunteer maintainers."
+      },
+      "paid_or_closed": "none found",
+      "changes_of_hands": "none found",
+      "sources": [
+        {
+          "url": "https://github.com/pypa/virtualenv/blob/HEAD/LICENSE",
+          "what_it_supports": "license text and copyright holder (read via GitHub API)",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://github.com/pypa/virtualenv",
+          "what_it_supports": "repo owner pypa",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "pyenv": {
+      "stack": "2019",
+      "owner_or_maintainer": "pyenv GitHub org (volunteer maintainers)",
+      "license": "MIT",
+      "repo": "https://github.com/pyenv/pyenv",
+      "funding": {
+        "category": "volunteers",
+        "note": "Volunteer maintainers; no company or foundation found."
+      },
+      "paid_or_closed": "none found",
+      "changes_of_hands": "none found",
+      "sources": [
+        {
+          "url": "https://github.com/pyenv/pyenv/blob/HEAD/LICENSE",
+          "what_it_supports": "license text and copyright holder (read via GitHub API)",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://github.com/pyenv/pyenv",
+          "what_it_supports": "repo owner pyenv org",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "black": {
+      "stack": "2019",
+      "owner_or_maintainer": "Python Software Foundation GitHub org (psf/black), volunteer maintainers",
+      "license": "MIT",
+      "repo": "https://github.com/psf/black",
+      "funding": {
+        "category": "volunteers",
+        "note": "Repo is held by the PSF's GitHub org but maintained by volunteers; no dedicated funding found."
+      },
+      "paid_or_closed": "none found",
+      "changes_of_hands": [
+        {
+          "date": "~2020 (not verified from a primary source)",
+          "event": "moved from ambv/black (Łukasz Langa's account) to the psf GitHub org"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/psf/black/blob/HEAD/LICENSE",
+          "what_it_supports": "license text and copyright holder (read via GitHub API)",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://github.com/psf/black",
+          "what_it_supports": "repo owner psf (Python Software Foundation org)",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "isort": {
+      "stack": "2019",
+      "owner_or_maintainer": "PyCQA (Python Code Quality Authority, volunteer group)",
+      "license": "MIT",
+      "repo": "https://github.com/PyCQA/isort",
+      "funding": {
+        "category": "volunteers",
+        "note": "Volunteers; README offers a Tidelift subscription (paid support channel that shares revenue with maintainers)."
+      },
+      "paid_or_closed": "Tidelift subscription for professional support (third-party, not closed features)",
+      "changes_of_hands": "none found",
+      "sources": [
+        {
+          "url": "https://github.com/PyCQA/isort/blob/HEAD/LICENSE",
+          "what_it_supports": "license text and copyright holder (read via GitHub API)",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://github.com/PyCQA/isort",
+          "what_it_supports": "README: Tidelift subscription and security contact",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "flake8": {
+      "stack": "2019",
+      "owner_or_maintainer": "PyCQA (volunteer group)",
+      "license": "MIT",
+      "repo": "https://github.com/PyCQA/flake8",
+      "funding": {
+        "category": "volunteers",
+        "note": "Volunteer maintainers."
+      },
+      "paid_or_closed": "none found",
+      "changes_of_hands": "none found",
+      "sources": [
+        {
+          "url": "https://github.com/PyCQA/flake8/blob/HEAD/LICENSE",
+          "what_it_supports": "license text and copyright holder (read via GitHub API)",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://github.com/PyCQA/flake8",
+          "what_it_supports": "repo owner PyCQA",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        }
+      ],
+      "license_note": "GitHub API reports NOASSERTION because the file is headed '== Flake8 License (MIT) =='; the text is MIT."
+    },
+    "mypy": {
+      "stack": "2019",
+      "owner_or_maintainer": "python GitHub org (CPython's org); volunteer core team led by original author Jukka Lehtosalo",
+      "license": "MIT",
+      "repo": "https://github.com/python/mypy",
+      "funding": {
+        "category": "volunteers",
+        "note": "Volunteer/company-employed contributors; historically Dropbox employed the core team (from memory, not re-verified here)."
+      },
+      "paid_or_closed": "none found",
+      "changes_of_hands": "none found",
+      "sources": [
+        {
+          "url": "https://github.com/python/mypy/blob/HEAD/LICENSE",
+          "what_it_supports": "license text and copyright holder (read via GitHub API)",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://github.com/python/mypy",
+          "what_it_supports": "repo owner python org",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        }
+      ],
+      "license_note": "GitHub API reports NOASSERTION because LICENSE combines MIT for mypy/mypyc with PSF-licensed portions; mypy itself is MIT."
+    },
+    "setuptools": {
+      "stack": "2019",
+      "owner_or_maintainer": "PyPA",
+      "license": "MIT",
+      "repo": "https://github.com/pypa/setuptools",
+      "funding": {
+        "category": "volunteers",
+        "note": "Volunteers; README advertises Tidelift subscription."
+      },
+      "paid_or_closed": "Tidelift subscription (third-party support, no closed features)",
+      "changes_of_hands": "none found",
+      "sources": [
+        {
+          "url": "https://github.com/pypa/setuptools/blob/HEAD/LICENSE",
+          "what_it_supports": "license text and copyright holder (read via GitHub API)",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://github.com/pypa/setuptools",
+          "what_it_supports": "README: 'Available as part of the Tidelift Subscription'",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "tox": {
+      "stack": "2019",
+      "owner_or_maintainer": "tox-dev GitHub org (volunteers)",
+      "license": "MIT",
+      "repo": "https://github.com/tox-dev/tox",
+      "funding": {
+        "category": "volunteers",
+        "note": "Volunteer maintainers."
+      },
+      "paid_or_closed": "none found",
+      "changes_of_hands": "none found",
+      "sources": [
+        {
+          "url": "https://github.com/tox-dev/tox/blob/HEAD/LICENSE",
+          "what_it_supports": "license text and copyright holder (read via GitHub API)",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://github.com/tox-dev/tox",
+          "what_it_supports": "repo owner tox-dev",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "pre-commit": {
+      "stack": "2019",
+      "owner_or_maintainer": "pre-commit org (Anthony Sottile, volunteer)",
+      "license": "MIT",
+      "repo": "https://github.com/pre-commit/pre-commit",
+      "funding": {
+        "category": "volunteers",
+        "note": "Volunteer-maintained; pre-commit.ci is a hosted CI service from the same maintainer (free for open source, paid tiers for private repos - pricing not re-verified)."
+      },
+      "paid_or_closed": "pre-commit.ci hosted service (separate, closed-source service; the framework stays MIT)",
+      "changes_of_hands": "none found",
+      "sources": [
+        {
+          "url": "https://github.com/pre-commit/pre-commit/blob/HEAD/LICENSE",
+          "what_it_supports": "license text and copyright holder (read via GitHub API)",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://github.com/pre-commit/pre-commit",
+          "what_it_supports": "README links pre-commit.ci badge",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "Flask": {
+      "stack": "2019",
+      "owner_or_maintainer": "Pallets Projects (volunteer org; fiscally sponsored by the PSF)",
+      "license": "BSD-3-Clause",
+      "repo": "https://github.com/pallets/flask",
+      "funding": {
+        "category": "foundation / donations",
+        "note": "Donations via PSF fiscal sponsorship and GitHub Sponsors; Tidelift subscription."
+      },
+      "paid_or_closed": "Tidelift subscription (third-party support); no closed features found",
+      "changes_of_hands": "none found in 2019-2026",
+      "sources": [
+        {
+          "url": "https://github.com/pallets/flask/blob/HEAD/LICENSE.txt",
+          "what_it_supports": "license text and copyright holder (read via GitHub API)",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://www.python.org/psf/fiscal-sponsorees/",
+          "what_it_supports": "PSF lists Pallets as a fiscal sponsoree",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://github.com/sponsors/pallets",
+          "what_it_supports": "Pallets sponsor page: fiscal sponsoree of the PSF",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "pandas": {
+      "stack": "2019",
+      "owner_or_maintainer": "pandas-dev (volunteer/company-employed core team); NumFOCUS fiscally sponsored project",
+      "license": "BSD-3-Clause",
+      "repo": "https://github.com/pandas-dev/pandas",
+      "funding": {
+        "category": "foundation / donations",
+        "note": "NumFOCUS fiscal sponsorship, donations and institutional grants/sponsors."
+      },
+      "paid_or_closed": "none found",
+      "changes_of_hands": "none found",
+      "sources": [
+        {
+          "url": "https://github.com/pandas-dev/pandas/blob/HEAD/LICENSE",
+          "what_it_supports": "license text and copyright holder (read via GitHub API)",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://numfocus.org/sponsored-projects",
+          "what_it_supports": "NumFOCUS lists pandas as a sponsored project",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "NumPy": {
+      "stack": "2019",
+      "owner_or_maintainer": "NumPy Developers; NumFOCUS fiscally sponsored project",
+      "license": "BSD-3-Clause",
+      "repo": "https://github.com/numpy/numpy",
+      "funding": {
+        "category": "foundation / donations",
+        "note": "NumFOCUS fiscal sponsorship, grants (e.g. CZI, NASA historically) and institutional sponsors."
+      },
+      "paid_or_closed": "none found",
+      "changes_of_hands": "none found",
+      "sources": [
+        {
+          "url": "https://github.com/numpy/numpy/blob/HEAD/LICENSE.txt",
+          "what_it_supports": "license text and copyright holder (read via GitHub API)",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://numfocus.org/sponsored-projects",
+          "what_it_supports": "NumFOCUS lists NumPy as a sponsored project",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        }
+      ],
+      "license_note": "GitHub API reports NOASSERTION (LICENSE.txt plus bundled third-party licenses); NumPy's own license is BSD-3-Clause, 'Copyright (c) 2005-2026, NumPy Developers'."
+    },
+    "Pydantic v1": {
+      "stack": "2019",
+      "owner_or_maintainer": "Pydantic Services Inc. (same repo; v1 lives on as pydantic.v1 / 1.10.x branch). In 2019 it was Samuel Colvin's volunteer project.",
+      "license": "MIT",
+      "repo": "https://github.com/pydantic/pydantic",
+      "funding": {
+        "category": "VC-backed company",
+        "note": "In 2019: volunteer project. Today maintained by Pydantic Services Inc. (Sequoia-led Series A, $12.5M, 2024-10-01)."
+      },
+      "paid_or_closed": "Pydantic Logfire (commercial observability SaaS) built by the same company; no core features closed",
+      "changes_of_hands": [
+        {
+          "date": "2023 (not re-verified)",
+          "event": "Samuel Colvin formed Pydantic Services Inc.; repo moved samuelcolvin/pydantic -> pydantic/pydantic earlier"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/pydantic/pydantic/blob/HEAD/LICENSE",
+          "what_it_supports": "license text and copyright holder (read via GitHub API)",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://pydantic.dev/articles/logfire-announcement",
+          "what_it_supports": "Series A $12.5M led by Sequoia, with Partech and Irregular Expression; Logfire pay-as-you-go",
+          "date_published": "2024-10-01",
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "uv": {
+      "stack": "2026",
+      "owner_or_maintainer": "Astral Software Inc., now part of OpenAI (Codex team)",
+      "license": "MIT OR Apache-2.0",
+      "repo": "https://github.com/astral-sh/uv",
+      "funding": {
+        "category": "big-tech owned",
+        "note": "Owned by OpenAI (large private AI lab) after its 2026 acquisition of Astral; before that VC-backed (Accel led Seed and Series A, a16z led Series B, per Astral's own post)."
+      },
+      "paid_or_closed": "pyx (Astral's hosted Python registry, launched 2025-08-13) is closed to new signups and, per Charlie Marsh on Talk Python #552, being wound down with its GPU index/prebuilt wheels to be open-sourced. No core uv/ruff/ty features found closed; licenses unchanged (only copyright notices added).",
+      "changes_of_hands": [
+        {
+          "date": "2023-04-18",
+          "event": "Astral founded as the company behind Ruff (Ruff began as Charlie Marsh's personal project, 2022)"
+        },
+        {
+          "date": "2026-03-19",
+          "event": "Astral and OpenAI announce agreement for OpenAI to acquire Astral; team to join Codex after closing (price undisclosed)"
+        },
+        {
+          "date": "~May 2026 (no written primary closing notice found)",
+          "event": "Deal evidently closed: founder says team joined OpenAI about a month before 2026-06-02; repo LICENSE files gained 'Copyright (c) 2026 OpenAI' on 2026-12-02"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/astral-sh/uv/blob/main/LICENSE-MIT",
+          "what_it_supports": "MIT copyright: Astral Software Inc. 2025-2026, OpenAI 2026",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://github.com/astral-sh/uv/blob/main/LICENSE-APACHE",
+          "what_it_supports": "Apache-2.0 half of the dual license",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://astral.sh/blog/openai",
+          "what_it_supports": "Astral (Charlie Marsh): 'Astral has entered into an agreement to join OpenAI as part of the Codex team'; OpenAI will keep supporting the open source tools after close",
+          "date_published": "2026-03-19",
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://openai.com/index/openai-to-acquire-astral",
+          "what_it_supports": "OpenAI: 'OpenAI to acquire Astral'; subject to closing conditions incl. regulatory approval; team joins Codex after close; price not disclosed",
+          "date_published": "2026-03-19",
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://github.com/astral-sh/uv/pull/23521",
+          "what_it_supports": "uv LICENSE-MIT and package authors updated to add 'Copyright (c) 2026 OpenAI' alongside Astral Software Inc.",
+          "date_published": "2026-12-02",
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://github.com/astral-sh/ruff/pull/31284",
+          "what_it_supports": "ruff LICENSE updated to add Astral Software Inc. and 'Copyright (c) 2026 OpenAI' notices",
+          "date_published": "2026-12-02",
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://astral.sh/pyx",
+          "what_it_supports": "pyx page: 'pyx is no longer accepting new signups'; site footer 'Copyright (c) 2026 OpenAI'",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://astral.sh/blog/ty-1.0",
+          "what_it_supports": "ty 1.0 post: ty is 'the default and most widely-deployed type checker at OpenAI'; footer copyright OpenAI",
+          "date_published": "2026-12-01",
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://talkpython.fm/episodes/show/552/astral-joins-openai",
+          "what_it_supports": "Interview with Charlie Marsh (billed as former CEO of Astral), recorded 2026-06-02: team joined OpenAI about a month earlier; hosted pyx being wound down, GPU index/prebuilt wheels to be open-sourced. Founder's own words, but a podcast, not a written announcement",
+          "date_published": "2026-06-17",
+          "date_checked": "2026-12-15"
+        }
+      ],
+      "license_note": "Dual-licensed; Cargo.toml says license = \"MIT OR Apache-2.0\". GitHub API's spdx_id shows only Apache-2.0."
+    },
+    "ruff": {
+      "stack": "2026",
+      "owner_or_maintainer": "Astral Software Inc., now part of OpenAI (Codex team)",
+      "license": "MIT",
+      "repo": "https://github.com/astral-sh/ruff",
+      "funding": {
+        "category": "big-tech owned",
+        "note": "As uv: OpenAI-owned since 2026; previously VC-backed Astral."
+      },
+      "paid_or_closed": "pyx (Astral's hosted Python registry, launched 2025-08-13) is closed to new signups and, per Charlie Marsh on Talk Python #552, being wound down with its GPU index/prebuilt wheels to be open-sourced. No core uv/ruff/ty features found closed; licenses unchanged (only copyright notices added).",
+      "changes_of_hands": [
+        {
+          "date": "2023-04-18",
+          "event": "Astral founded as the company behind Ruff (Ruff began as Charlie Marsh's personal project, 2022)"
+        },
+        {
+          "date": "2026-03-19",
+          "event": "Astral and OpenAI announce agreement for OpenAI to acquire Astral; team to join Codex after closing (price undisclosed)"
+        },
+        {
+          "date": "~May 2026 (no written primary closing notice found)",
+          "event": "Deal evidently closed: founder says team joined OpenAI about a month before 2026-06-02; repo LICENSE files gained 'Copyright (c) 2026 OpenAI' on 2026-12-02"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/astral-sh/ruff/blob/main/LICENSE",
+          "what_it_supports": "MIT; copyright Charles Marsh 2022, Astral Software Inc. 2025-2026, OpenAI 2026",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://astral.sh/blog/openai",
+          "what_it_supports": "Astral (Charlie Marsh): 'Astral has entered into an agreement to join OpenAI as part of the Codex team'; OpenAI will keep supporting the open source tools after close",
+          "date_published": "2026-03-19",
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://openai.com/index/openai-to-acquire-astral",
+          "what_it_supports": "OpenAI: 'OpenAI to acquire Astral'; subject to closing conditions incl. regulatory approval; team joins Codex after close; price not disclosed",
+          "date_published": "2026-03-19",
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://github.com/astral-sh/uv/pull/23521",
+          "what_it_supports": "uv LICENSE-MIT and package authors updated to add 'Copyright (c) 2026 OpenAI' alongside Astral Software Inc.",
+          "date_published": "2026-12-02",
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://github.com/astral-sh/ruff/pull/31284",
+          "what_it_supports": "ruff LICENSE updated to add Astral Software Inc. and 'Copyright (c) 2026 OpenAI' notices",
+          "date_published": "2026-12-02",
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://astral.sh/pyx",
+          "what_it_supports": "pyx page: 'pyx is no longer accepting new signups'; site footer 'Copyright (c) 2026 OpenAI'",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://astral.sh/blog/ty-1.0",
+          "what_it_supports": "ty 1.0 post: ty is 'the default and most widely-deployed type checker at OpenAI'; footer copyright OpenAI",
+          "date_published": "2026-12-01",
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://talkpython.fm/episodes/show/552/astral-joins-openai",
+          "what_it_supports": "Interview with Charlie Marsh (billed as former CEO of Astral), recorded 2026-06-02: team joined OpenAI about a month earlier; hosted pyx being wound down, GPU index/prebuilt wheels to be open-sourced. Founder's own words, but a podcast, not a written announcement",
+          "date_published": "2026-06-17",
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "ty": {
+      "stack": "2026",
+      "owner_or_maintainer": "Astral Software Inc., now part of OpenAI (Codex team)",
+      "license": "MIT",
+      "repo": "https://github.com/astral-sh/ty",
+      "funding": {
+        "category": "big-tech owned",
+        "note": "As uv: OpenAI-owned since 2026; ty 1.0 shipped 2026-12-01 and is OpenAI's default internal type checker."
+      },
+      "paid_or_closed": "pyx (Astral's hosted Python registry, launched 2025-08-13) is closed to new signups and, per Charlie Marsh on Talk Python #552, being wound down with its GPU index/prebuilt wheels to be open-sourced. No core uv/ruff/ty features found closed; licenses unchanged (only copyright notices added).",
+      "changes_of_hands": [
+        {
+          "date": "2023-04-18",
+          "event": "Astral founded as the company behind Ruff (Ruff began as Charlie Marsh's personal project, 2022)"
+        },
+        {
+          "date": "2026-03-19",
+          "event": "Astral and OpenAI announce agreement for OpenAI to acquire Astral; team to join Codex after closing (price undisclosed)"
+        },
+        {
+          "date": "~May 2026 (no written primary closing notice found)",
+          "event": "Deal evidently closed: founder says team joined OpenAI about a month before 2026-06-02; repo LICENSE files gained 'Copyright (c) 2026 OpenAI' on 2026-12-02"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/astral-sh/ty/blob/main/LICENSE",
+          "what_it_supports": "MIT; copyright Astral Software Inc. 2025 (OpenAI notice not yet added in this repo's top-level LICENSE as of check)",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://astral.sh/blog/openai",
+          "what_it_supports": "Astral (Charlie Marsh): 'Astral has entered into an agreement to join OpenAI as part of the Codex team'; OpenAI will keep supporting the open source tools after close",
+          "date_published": "2026-03-19",
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://openai.com/index/openai-to-acquire-astral",
+          "what_it_supports": "OpenAI: 'OpenAI to acquire Astral'; subject to closing conditions incl. regulatory approval; team joins Codex after close; price not disclosed",
+          "date_published": "2026-03-19",
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://github.com/astral-sh/uv/pull/23521",
+          "what_it_supports": "uv LICENSE-MIT and package authors updated to add 'Copyright (c) 2026 OpenAI' alongside Astral Software Inc.",
+          "date_published": "2026-12-02",
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://github.com/astral-sh/ruff/pull/31284",
+          "what_it_supports": "ruff LICENSE updated to add Astral Software Inc. and 'Copyright (c) 2026 OpenAI' notices",
+          "date_published": "2026-12-02",
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://astral.sh/pyx",
+          "what_it_supports": "pyx page: 'pyx is no longer accepting new signups'; site footer 'Copyright (c) 2026 OpenAI'",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://astral.sh/blog/ty-1.0",
+          "what_it_supports": "ty 1.0 post: ty is 'the default and most widely-deployed type checker at OpenAI'; footer copyright OpenAI",
+          "date_published": "2026-12-01",
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://talkpython.fm/episodes/show/552/astral-joins-openai",
+          "what_it_supports": "Interview with Charlie Marsh (billed as former CEO of Astral), recorded 2026-06-02: team joined OpenAI about a month earlier; hosted pyx being wound down, GPU index/prebuilt wheels to be open-sourced. Founder's own words, but a podcast, not a written announcement",
+          "date_published": "2026-06-17",
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "Pyright": {
+      "stack": "2026",
+      "owner_or_maintainer": "Microsoft",
+      "license": "MIT",
+      "repo": "https://github.com/microsoft/pyright",
+      "funding": {
+        "category": "big-tech owned",
+        "note": "Developed by Microsoft employees."
+      },
+      "paid_or_closed": "Pylance, Microsoft's VS Code Python language server built on Pyright, is closed-source under a proprietary Microsoft license (pylance-release repo is CC-BY-4.0 docs only). Pyright core stays MIT.",
+      "changes_of_hands": "none found",
+      "sources": [
+        {
+          "url": "https://github.com/microsoft/pyright/blob/main/LICENSE.txt",
+          "what_it_supports": "MIT, 'Copyright (c) Microsoft Corporation'",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://github.com/microsoft/pylance-release",
+          "what_it_supports": "Pylance license points to proprietary Marketplace license",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        }
+      ],
+      "license_note": "GitHub API reports NOASSERTION because of the extra title line; text is MIT."
+    },
+    "FastAPI": {
+      "stack": "2026",
+      "owner_or_maintainer": "FastAPI Labs (Sebastián Ramírez / tiangolo's company)",
+      "license": "MIT",
+      "repo": "https://github.com/fastapi/fastapi",
+      "funding": {
+        "category": "VC-backed company",
+        "note": "$4.2M seed led by Sequoia (announced 2025-05-05)."
+      },
+      "paid_or_closed": "FastAPI Cloud (commercial hosted deployment platform). No core features closed.",
+      "changes_of_hands": [
+        {
+          "date": "2024 (not re-verified)",
+          "event": "repo moved tiangolo/fastapi -> fastapi/fastapi org"
+        },
+        {
+          "date": "2025-05-05",
+          "event": "FastAPI Labs seed round and FastAPI Cloud announced"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/fastapi/fastapi/blob/master/LICENSE",
+          "what_it_supports": "MIT, copyright 2018 Sebastián Ramírez",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://fastapicloud.com/blog/fastapi-cloud-by-the-same-team-behind-fastapi/",
+          "what_it_supports": "Sebastián Ramírez started a company to build FastAPI Cloud; $4.2M seed led by Sequoia plus angels; company pays engineers to work on FastAPI, Typer, SQLModel",
+          "date_published": "2025-05-05",
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "Typer": {
+      "stack": "2026",
+      "owner_or_maintainer": "FastAPI Labs (tiangolo)",
+      "license": "MIT",
+      "repo": "https://github.com/fastapi/typer",
+      "funding": {
+        "category": "VC-backed company",
+        "note": "Same company and funding as FastAPI."
+      },
+      "paid_or_closed": "FastAPI Cloud is the company's paid product; none specific to Typer",
+      "changes_of_hands": [
+        {
+          "date": "not verified",
+          "event": "repo moved tiangolo/typer -> fastapi/typer (GitHub API redirect confirms move)"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/fastapi/typer/blob/HEAD/LICENSE",
+          "what_it_supports": "license text and copyright holder (read via GitHub API)",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://fastapicloud.com/blog/fastapi-cloud-by-the-same-team-behind-fastapi/",
+          "what_it_supports": "Sebastián Ramírez started a company to build FastAPI Cloud; $4.2M seed led by Sequoia plus angels; company pays engineers to work on FastAPI, Typer, SQLModel",
+          "date_published": "2025-05-05",
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "Starlette": {
+      "stack": "2026",
+      "owner_or_maintainer": "Marcelo Trylesinski (Kludex), personal GitHub account; copyright still Encode OSS Ltd",
+      "license": "BSD-3-Clause",
+      "repo": "https://github.com/Kludex/starlette",
+      "funding": {
+        "category": "volunteers",
+        "note": "Individual maintainer funded by GitHub Sponsors/company sponsors (README added company sponsors 2026-11-22). Kludex is also listed as an author on pydantic.dev (employment not verified from a primary source)."
+      },
+      "paid_or_closed": "none found",
+      "changes_of_hands": [
+        {
+          "date": "not verified (repo creation date 2018 preserved, so it was transferred, not forked)",
+          "event": "repo transferred from encode/starlette to Kludex/starlette; encode/starlette redirects there"
+        },
+        {
+          "date": "2026-06-08",
+          "event": "Starlette's TestClient prefers Pydantic's httpx2 fork and treats plain httpx as deprecated"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/Kludex/starlette/blob/main/LICENSE.md",
+          "what_it_supports": "BSD-3-Clause, 'Copyright 2018, Encode OSS Ltd'",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://github.com/Kludex/starlette/pull/3323",
+          "what_it_supports": "TestClient prefers httpx2; plain httpx deprecated",
+          "date_published": "2026-06-08",
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "uvicorn": {
+      "stack": "2026",
+      "owner_or_maintainer": "Marcelo Trylesinski (Kludex), personal GitHub account; copyright still Encode OSS Ltd",
+      "license": "BSD-3-Clause",
+      "repo": "https://github.com/Kludex/uvicorn",
+      "funding": {
+        "category": "volunteers",
+        "note": "Individual maintainer, sponsor-funded."
+      },
+      "paid_or_closed": "none found",
+      "changes_of_hands": [
+        {
+          "date": "not verified",
+          "event": "repo transferred from encode/uvicorn to Kludex/uvicorn (original 2017 creation date preserved)"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/Kludex/uvicorn/blob/main/LICENSE.md",
+          "what_it_supports": "BSD-3-Clause, 'Copyright 2017-present, Encode OSS Ltd'",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "Pydantic v2": {
+      "stack": "2026",
+      "owner_or_maintainer": "Pydantic Services Inc.",
+      "license": "MIT",
+      "repo": "https://github.com/pydantic/pydantic",
+      "funding": {
+        "category": "VC-backed company",
+        "note": "$12.5M Series A led by Sequoia (2024-10-01); independent as of check, no acquisition found."
+      },
+      "paid_or_closed": "Pydantic Logfire (commercial observability SaaS, AI gateway reportedly folded into it in 2026, secondary source only). Also Pydantic now stewards httpx2, a fork of httpx. No core validation features closed.",
+      "changes_of_hands": [
+        {
+          "date": "~2026-01 (repo last pushed 2026-01-07, then archived)",
+          "event": "pydantic-core repo merged into the main pydantic repo and archived"
+        },
+        {
+          "date": "2026-05-11",
+          "event": "Pydantic launched httpx2, a fork of httpx 0.28.1, 'picking up stewardship' of HTTPX"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/pydantic/pydantic/blob/main/LICENSE",
+          "what_it_supports": "MIT, 'Copyright (c) 2017 to present Pydantic Services Inc. and individual contributors'",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://pydantic.dev/articles/logfire-announcement",
+          "what_it_supports": "$12.5M Series A led by Sequoia; Logfire commercial launch",
+          "date_published": "2024-10-01",
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "pydantic-core": {
+      "stack": "2026",
+      "owner_or_maintainer": "Pydantic Services Inc. (code now lives in pydantic/pydantic; old repo archived)",
+      "license": "MIT",
+      "repo": "https://github.com/pydantic/pydantic-core",
+      "funding": {
+        "category": "VC-backed company",
+        "note": "As Pydantic v2."
+      },
+      "paid_or_closed": "see Pydantic v2",
+      "changes_of_hands": [
+        {
+          "date": "~2026-01",
+          "event": "repo archived; code moved into pydantic/pydantic"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/pydantic/pydantic-core",
+          "what_it_supports": "GitHub API: archived=true, last push 2026-01-07",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://pydantic.dev/docs/validation/latest/get-started/changelog/",
+          "what_it_supports": "changelog: pydantic-core repository merged into main pydantic repo",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "Polars": {
+      "stack": "2026",
+      "owner_or_maintainer": "Polars B.V. (Ritchie Vink's company, Amsterdam)",
+      "license": "MIT",
+      "repo": "https://github.com/pola-rs/polars",
+      "funding": {
+        "category": "VC-backed company",
+        "note": "EUR 18M (~$21M) Series A led by Accel with BCV (2025-09-29); BCV also led/joined the seed."
+      },
+      "paid_or_closed": "Polars Nanook (renamed from Polars Cloud on 2026-11-05): managed/self-hosted data platform incl. distributed and GPU engines; its license is not stated and appears commercial. No change to open-source Polars' MIT license found.",
+      "changes_of_hands": [
+        {
+          "date": "2025-09-29",
+          "event": "Series A"
+        },
+        {
+          "date": "2026-11-05",
+          "event": "Polars Cloud renamed Polars Nanook"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/pola-rs/polars/blob/main/LICENSE",
+          "what_it_supports": "MIT; copyright Ritchie Vink, some portions NVIDIA",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://pola.rs/posts/series_a/",
+          "what_it_supports": "EUR 18M Series A led by Accel, BCV participating",
+          "date_published": "2025-09-29",
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://pola.rs/posts/polars-cloud-becomes-polars-nanook/",
+          "what_it_supports": "Polars Cloud becomes Polars Nanook",
+          "date_published": "2026-11-05",
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "DuckDB": {
+      "stack": "2026",
+      "owner_or_maintainer": "Project/IP: Stichting DuckDB Foundation (non-profit). Main developer company: DuckLabs (formerly DuckDB Labs), agreed to become an AWS subsidiary.",
+      "license": "MIT",
+      "repo": "https://github.com/duckdb/duckdb",
+      "funding": {
+        "category": "big-tech owned",
+        "note": "Core developers work at DuckLabs, which Amazon/AWS agreed to acquire (announced 2026-08-26, terms undisclosed, expected effective early Sept 2026). DuckLabs was previously bootstrapped/consulting-funded. IP and license stay with the foundation."
+      },
+      "paid_or_closed": "MotherDuck (separate VC-backed cloud service on DuckDB). Amazon Athena powered by DuckDB (preview) and 'DuckDB Scales' scale-out extension, initially only in Athena with open-source release planned H1 2027 (so currently not open). Core DuckDB stays MIT.",
+      "changes_of_hands": [
+        {
+          "date": "2026 (rename, month not verified from primary)",
+          "event": "DuckDB Labs renamed DuckLabs"
+        },
+        {
+          "date": "2026-08-26",
+          "event": "Amazon signs definitive agreement to acquire DuckLabs; 'We are not acquiring the DuckDB open source project'; foundation keeps stewardship, adds Technical Advisory Board"
+        },
+        {
+          "date": "early Sept 2026 (expected; no written closing notice found)",
+          "event": "DuckLabs to become AWS subsidiary"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/duckdb/duckdb/blob/main/LICENSE",
+          "what_it_supports": "MIT, 'Copyright 2018-2026 Stichting DuckDB Foundation'",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://www.aboutamazon.com/news/company-news/aws-ducklabs",
+          "what_it_supports": "Amazon: definitive agreement to acquire DuckLabs; not acquiring the OSS project; MIT and foundation unchanged; close 'shortly'",
+          "date_published": "2026-08-26",
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://duckdb.org/2026/08/26/ducklabs-to-join-aws.html",
+          "what_it_supports": "DuckDB founders: DuckLabs joining AWS as a new subsidiary, effective early September; projects stay MIT under the DuckDB Foundation",
+          "date_published": "2026-08-26",
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://duckdb.org/2026/12/01/duckdb-scales.html",
+          "what_it_supports": "DuckDB in Amazon Athena (preview) and DuckDB Scales, open-source release planned H1 2027",
+          "date_published": "2026-12-01",
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "PyArrow / Apache Arrow": {
+      "stack": "2026",
+      "owner_or_maintainer": "Apache Software Foundation (PMC-governed); contributors employed by many companies",
+      "license": "Apache-2.0",
+      "repo": "https://github.com/apache/arrow",
+      "funding": {
+        "category": "foundation / donations",
+        "note": "ASF governance; development funded by contributors' employers. Voltron Data, which employed many maintainers, wound down in 2025 (per Arrow project blog)."
+      },
+      "paid_or_closed": "none found for Arrow itself",
+      "changes_of_hands": [
+        {
+          "date": "2025",
+          "event": "Voltron Data wound down; Arrow moved benchmarking infrastructure off Voltron services"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/apache/arrow/blob/HEAD/LICENSE.txt",
+          "what_it_supports": "license text and copyright holder (read via GitHub API)",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://arrow.apache.org/blog/2026/03/19/arrow-2025-highlights/",
+          "what_it_supports": "Arrow 2025 highlights: Voltron Data wound down operations in 2025",
+          "date_published": "2026-03-19",
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "pytest": {
+      "stack": "2026",
+      "owner_or_maintainer": "pytest-dev (volunteer org)",
+      "license": "MIT",
+      "repo": "https://github.com/pytest-dev/pytest",
+      "funding": {
+        "category": "volunteers",
+        "note": "Volunteers; donations via Open Collective and Tidelift."
+      },
+      "paid_or_closed": "Tidelift subscription (third-party support); none closed",
+      "changes_of_hands": "none found",
+      "sources": [
+        {
+          "url": "https://github.com/pytest-dev/pytest/blob/HEAD/LICENSE",
+          "what_it_supports": "license text and copyright holder (read via GitHub API)",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://opencollective.com/pytest",
+          "what_it_supports": "pytest Open Collective (README links it)",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "httpx": {
+      "stack": "2026",
+      "owner_or_maintainer": "Encode OSS Ltd (Tom Christie)",
+      "license": "BSD-3-Clause",
+      "repo": "https://github.com/encode/httpx",
+      "funding": {
+        "category": "volunteers",
+        "note": "Small sponsor-funded company/maintainer. Released 0.29.0 on 2026-11-26 after a ~2-year gap; meanwhile Pydantic forked it as httpx2 (2026-05-11) citing 'limited activity', Starlette's TestClient moved to httpx2 (and, per an OpenAI community-forum thread, not verified from a primary source, OpenAI's Python SDK 3.0 requires httpx2)."
+      },
+      "paid_or_closed": "none found",
+      "changes_of_hands": [
+        {
+          "date": "2026-05-11",
+          "event": "Pydantic Services Inc. publishes httpx2 (fork of httpx 0.28.1, BSD-3-Clause, Tom Christie still listed as author), 'picking up stewardship under the HTTPX2 name'. Not a transfer: encode/httpx continues separately."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/encode/httpx/blob/master/LICENSE.md",
+          "what_it_supports": "BSD-3-Clause, 'Copyright 2019, Encode OSS Ltd'",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://github.com/encode/httpx/releases/tag/0.29.0",
+          "what_it_supports": "0.29.0 released 26 Nov 2026 (previous 0.28.1 Dec 2024)",
+          "date_published": "2026-11-26",
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://pydantic.dev/docs/httpx2/get-started/",
+          "what_it_supports": "Pydantic: 'With HTTPX itself seeing limited activity recently, Pydantic is picking up stewardship under the HTTPX2 name'",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        },
+        {
+          "url": "https://pypi.org/project/httpx2/",
+          "what_it_supports": "PyPI metadata: first release 2026-05-11, source github.com/pydantic/httpx2",
+          "date_published": "2026-05-11",
+          "date_checked": "2026-12-15"
+        }
+      ]
+    },
+    "SQLAlchemy": {
+      "stack": "2026",
+      "owner_or_maintainer": "SQLAlchemy authors (Mike Bayer, lead; volunteer org)",
+      "license": "MIT",
+      "repo": "https://github.com/sqlalchemy/sqlalchemy",
+      "funding": {
+        "category": "volunteers",
+        "note": "Volunteer/sponsor-funded; no company or foundation owner found."
+      },
+      "paid_or_closed": "none found",
+      "changes_of_hands": "none found",
+      "sources": [
+        {
+          "url": "https://github.com/sqlalchemy/sqlalchemy/blob/HEAD/LICENSE",
+          "what_it_supports": "license text and copyright holder (read via GitHub API)",
+          "date_published": null,
+          "date_checked": "2026-12-15"
+        }
+      ]
+    }
+  },
+  "astral_openai": {
+    "confirmed": true,
+    "summary": "Confirmed from primary sources. On 2026-03-19 OpenAI announced it would acquire Astral (an acquisition of the company, not just a hire; price undisclosed), and Astral announced it 'entered into an agreement to join OpenAI as part of the Codex team'. Closing was subject to regulatory approval. No written closing announcement was found, but the deal has evidently closed: Charlie Marsh (now billed as former CEO) said in a 2026-06-02 recording that the team joined OpenAI about a month earlier; astral.sh footers read 'Copyright (c) 2026 OpenAI'; and on 2026-12-02 the uv and ruff LICENSE files added 'Copyright (c) 2026 OpenAI'. Tools: both companies say OpenAI will keep supporting uv, Ruff and ty as open source; licenses unchanged (uv MIT OR Apache-2.0, ruff and ty MIT). pyx: closed to new signups; per Marsh the hosted registry is being wound down and its GPU index/prebuilt-wheel work open-sourced (podcast statement, no written announcement found).",
+    "date": "2026-03-19 (announced); closing date not stated in any primary source found, evidently ~May 2026",
+    "terms": "Acquisition of Astral Software Inc. by OpenAI; financial terms undisclosed; Astral team joins Codex; OpenAI commits to supporting the open source tools.",
+    "sources": [
+      {
+        "url": "https://astral.sh/blog/openai",
+        "what_it_supports": "Astral (Charlie Marsh): 'Astral has entered into an agreement to join OpenAI as part of the Codex team'; OpenAI will keep supporting the open source tools after close",
+        "date_published": "2026-03-19",
+        "date_checked": "2026-12-15"
+      },
+      {
+        "url": "https://openai.com/index/openai-to-acquire-astral",
+        "what_it_supports": "OpenAI: 'OpenAI to acquire Astral'; subject to closing conditions incl. regulatory approval; team joins Codex after close; price not disclosed",
+        "date_published": "2026-03-19",
+        "date_checked": "2026-12-15"
+      },
+      {
+        "url": "https://github.com/astral-sh/uv/pull/23521",
+        "what_it_supports": "uv LICENSE-MIT and package authors updated to add 'Copyright (c) 2026 OpenAI' alongside Astral Software Inc.",
+        "date_published": "2026-12-02",
+        "date_checked": "2026-12-15"
+      },
+      {
+        "url": "https://github.com/astral-sh/ruff/pull/31284",
+        "what_it_supports": "ruff LICENSE updated to add Astral Software Inc. and 'Copyright (c) 2026 OpenAI' notices",
+        "date_published": "2026-12-02",
+        "date_checked": "2026-12-15"
+      },
+      {
+        "url": "https://astral.sh/pyx",
+        "what_it_supports": "pyx page: 'pyx is no longer accepting new signups'; site footer 'Copyright (c) 2026 OpenAI'",
+        "date_published": null,
+        "date_checked": "2026-12-15"
+      },
+      {
+        "url": "https://astral.sh/blog/ty-1.0",
+        "what_it_supports": "ty 1.0 post: ty is 'the default and most widely-deployed type checker at OpenAI'; footer copyright OpenAI",
+        "date_published": "2026-12-01",
+        "date_checked": "2026-12-15"
+      },
+      {
+        "url": "https://talkpython.fm/episodes/show/552/astral-joins-openai",
+        "what_it_supports": "Interview with Charlie Marsh (billed as former CEO of Astral), recorded 2026-06-02: team joined OpenAI about a month earlier; hosted pyx being wound down, GPU index/prebuilt wheels to be open-sourced. Founder's own words, but a podcast, not a written announcement",
+        "date_published": "2026-06-17",
+        "date_checked": "2026-12-15"
+      }
+    ]
+  },
+  "pattern": {
+    "method": "Each tool counted once by who funds its main maintainers today (2026-12-15). pydantic-core counted with Pydantic v2. 'big-tech owned' includes OpenAI (via Astral) and Amazon (via DuckLabs; DuckDB IP stays with its foundation).",
+    "2019_by_funding": {
+      "volunteers": 11,
+      "foundation / donations": 3,
+      "VC-backed company": 1,
+      "big-tech owned": 0,
+      "company-sponsored open source": 0
+    },
+    "2019_by_funding_note": "Pydantic v1 was a volunteer project in 2019; counted as of 2019 that stack was 12 volunteer / 3 foundation / 0 VC.",
+    "2026_by_funding": {
+      "big-tech owned": 5,
+      "VC-backed company": 4,
+      "volunteers": 5,
+      "foundation / donations": 1,
+      "company-sponsored open source": 0
+    },
+    "2026_by_funding_detail": {
+      "big-tech owned": [
+        "uv",
+        "ruff",
+        "ty",
+        "Pyright",
+        "DuckDB"
+      ],
+      "VC-backed company": [
+        "FastAPI",
+        "Typer",
+        "Pydantic v2",
+        "Polars"
+      ],
+      "volunteers": [
+        "Starlette",
+        "uvicorn",
+        "pytest",
+        "httpx",
+        "SQLAlchemy"
+      ],
+      "foundation / donations": [
+        "PyArrow / Apache Arrow"
+      ]
+    },
+    "notes": "The 2019 stack was almost entirely volunteer- or foundation-run; in the 2026 stack 9 of 15 tools are maintained by a company, and three of the most-used (uv, ruff, ty) now belong to one AI lab, OpenAI, while DuckDB's developers agreed to join AWS. All remain under permissive licenses (MIT, BSD-3-Clause, Apache-2.0), so they can be forked, but each company also sells a closed product next to the open tool (pyx, Logfire, Polars Nanook, FastAPI Cloud, Pylance, Athena/DuckDB Scales). The volunteer-run 2026 tools are thin: Starlette and uvicorn sit on one person's GitHub account, and httpx went about two years without a release before Pydantic forked it."
+  }
+}
