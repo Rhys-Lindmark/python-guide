@@ -511,6 +511,8 @@
     "src/orders/models.py",
     "src/orders/stats.py",
     "tests/test_app.py",
+    "tests/test_trace.py",
+    "trace_order.py",
     "uv.lock"
    ],
    "config_files": [
@@ -521,7 +523,7 @@
     },
     {
      "path": "pyproject.toml",
-     "lines": 30,
+     "lines": 31,
      "generated": false
     },
     {
@@ -537,6 +539,223 @@
    "snippets": {
     "src/orders/models.py": "from datetime import UTC, datetime\nfrom typing import Annotated, Literal\n\nfrom pydantic import BaseModel, EmailStr, Field\n\nfrom orders.config import settings\n\nCategory = Literal[\"books\", \"games\", \"music\", \"tools\"]\n\n\nclass OrderIn(BaseModel):\n    user_id: Annotated[int, Field(gt=0)]\n    category: Category\n    amount: Annotated[float, Field(gt=0, le=settings.max_amount)]\n    email: EmailStr | None = None\n    created: datetime = Field(default_factory=lambda: datetime.now(UTC))\n\n\nclass Order(OrderIn):\n    id: int\n\n\nclass CategoryRevenue(BaseModel):\n    category: str\n    revenue: float\n    orders: int\n"
    }
+  }
+ },
+ "trace": {
+  "valid": {
+   "in": {
+    "method": "POST",
+    "path": "/orders",
+    "json": {
+     "user_id": "7",
+     "category": "books",
+     "amount": "12.50",
+     "email": "ada@example.com",
+     "created": "2026-12-15T09:30:00Z"
+    }
+   },
+   "edge": {
+    "ok": true,
+    "type": "OrderIn",
+    "fields": [
+     [
+      "user_id",
+      "int",
+      "7"
+     ],
+     [
+      "category",
+      "str",
+      "'books'"
+     ],
+     [
+      "amount",
+      "float",
+      "12.5"
+     ],
+     [
+      "email",
+      "str",
+      "'ada@example.com'"
+     ],
+     [
+      "created",
+      "datetime",
+      "datetime(2026-12-15T09:30:00+00:00)"
+     ]
+    ]
+   },
+   "code": {
+    "ran": true,
+    "returns": "Order",
+    "fields": [
+     [
+      "user_id",
+      "int",
+      "7"
+     ],
+     [
+      "category",
+      "str",
+      "'books'"
+     ],
+     [
+      "amount",
+      "float",
+      "12.5"
+     ],
+     [
+      "email",
+      "str",
+      "'ada@example.com'"
+     ],
+     [
+      "created",
+      "datetime",
+      "datetime(2026-12-15T09:30:00+00:00)"
+     ],
+     [
+      "id",
+      "int",
+      "1"
+     ]
+    ]
+   },
+   "out": {
+    "status": 201,
+    "json": {
+     "user_id": 7,
+     "category": "books",
+     "amount": 12.5,
+     "email": "ada@example.com",
+     "created": "2026-12-15T09:30:00Z",
+     "id": 1
+    },
+    "log": [
+     "INFO orders.app: created order 1"
+    ]
+   }
+  },
+  "invalid": {
+   "in": {
+    "method": "POST",
+    "path": "/orders",
+    "json": {
+     "user_id": "seven",
+     "category": "pets",
+     "amount": -3
+    }
+   },
+   "edge": {
+    "ok": false,
+    "type": "ValidationError",
+    "errors": [
+     {
+      "field": "user_id",
+      "problem": "Input should be a valid integer, unable to parse string as an integer",
+      "got": "seven"
+     },
+     {
+      "field": "category",
+      "problem": "Input should be 'books', 'games', 'music' or 'tools'",
+      "got": "pets"
+     },
+     {
+      "field": "amount",
+      "problem": "Input should be greater than 0",
+      "got": -3
+     }
+    ]
+   },
+   "code": {
+    "ran": false
+   },
+   "out": {
+    "status": 422,
+    "json": {
+     "detail": [
+      {
+       "type": "int_parsing",
+       "loc": [
+        "body",
+        "user_id"
+       ],
+       "msg": "Input should be a valid integer, unable to parse string as an integer",
+       "input": "seven"
+      },
+      {
+       "type": "literal_error",
+       "loc": [
+        "body",
+        "category"
+       ],
+       "msg": "Input should be 'books', 'games', 'music' or 'tools'",
+       "input": "pets",
+       "ctx": {
+        "expected": "'books', 'games', 'music' or 'tools'"
+       }
+      },
+      {
+       "type": "greater_than",
+       "loc": [
+        "body",
+        "amount"
+       ],
+       "msg": "Input should be greater than 0",
+       "input": -3,
+       "ctx": {
+        "gt": 0.0
+       }
+      }
+     ]
+    },
+    "log": []
+   }
+  },
+  "code": {
+   "in": [
+    {
+     "file": "src/orders/app.py",
+     "start": 11,
+     "code": "app = FastAPI(title=\"Orders\")"
+    },
+    {
+     "file": "src/orders/app.py",
+     "start": 15,
+     "code": "@app.post(\"/orders\", status_code=201)\ndef create_order(body: OrderIn) -> Order:"
+    }
+   ],
+   "edge": [
+    {
+     "file": "src/orders/models.py",
+     "start": 8,
+     "code": "Category = Literal[\"books\", \"games\", \"music\", \"tools\"]"
+    },
+    {
+     "file": "src/orders/models.py",
+     "start": 11,
+     "code": "class OrderIn(BaseModel):\n    user_id: Annotated[int, Field(gt=0)]\n    category: Category\n    amount: Annotated[float, Field(gt=0, le=settings.max_amount)]\n    email: EmailStr | None = None\n    created: datetime = Field(default_factory=lambda: datetime.now(UTC))"
+    }
+   ],
+   "code": [
+    {
+     "file": "src/orders/app.py",
+     "start": 17,
+     "code": "    order = Order(id=len(ORDERS) + 1, **body.model_dump())\n    ORDERS.append(order)\n    log.info(\"created order %s\", order.id)\n    return order"
+    }
+   ],
+   "out": [
+    {
+     "file": "src/orders/app.py",
+     "start": 16,
+     "code": "def create_order(body: OrderIn) -> Order:"
+    },
+    {
+     "file": "src/orders/models.py",
+     "start": 19,
+     "code": "class Order(OrderIn):\n    id: int"
+    }
+   ]
   }
  }
 }

@@ -3,12 +3,14 @@
 The web page at ai.rhyslindmark.com/python is drawn entirely from this file.
 """
 
+import ast
 import json
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 EX = ROOT / "examples"
-SKIP = {"README.md"}
+SKIP = {"README.md", "trace_order.py"}  # docs and the demo script are not config
 
 
 def project(name: str, code_dirs: list[str], show: list[str]) -> dict:
@@ -30,6 +32,37 @@ def project(name: str, code_dirs: list[str], show: list[str]) -> dict:
     }
 
 
+def chunk(path: Path, start: int, end: int) -> dict:
+    lines = path.read_text().splitlines()[start - 1:end]
+    return {"file": path.relative_to(EX / "new-2026").as_posix(), "start": start, "code": "\n".join(lines)}
+
+
+def trace() -> dict:
+    """Run the 2026 app's trace script for real, and cut out the code behind each stage."""
+    app_dir = EX / "new-2026"
+    data = json.loads(subprocess.run(
+        ["uv", "run", "-q", "--project", str(app_dir), "python", "trace_order.py", "--json"],
+        cwd=app_dir, check=True, capture_output=True, text=True).stdout)
+    app_py, models_py = app_dir / "src/orders/app.py", app_dir / "src/orders/models.py"
+    app_tree, models_tree = ast.parse(app_py.read_text()), ast.parse(models_py.read_text())
+    fn = next(n for n in app_tree.body if isinstance(n, ast.FunctionDef) and n.name == "create_order")
+    app_line = next(n for n in app_tree.body if isinstance(n, ast.Assign)
+                    and getattr(n.targets[0], "id", "") == "app")
+    cls = {n.name: n for n in models_tree.body if isinstance(n, ast.ClassDef)}
+    cat = next(n for n in models_tree.body if isinstance(n, ast.Assign)
+               and getattr(n.targets[0], "id", "") == "Category")
+    data["code"] = {
+        "in": [chunk(app_py, app_line.lineno, app_line.end_lineno),
+               chunk(app_py, fn.decorator_list[0].lineno, fn.lineno)],
+        "edge": [chunk(models_py, cat.lineno, cat.end_lineno),
+                 chunk(models_py, cls["OrderIn"].lineno, cls["OrderIn"].end_lineno)],
+        "code": [chunk(app_py, fn.body[0].lineno, fn.end_lineno)],
+        "out": [chunk(app_py, fn.lineno, fn.lineno),
+                chunk(models_py, cls["Order"].lineno, cls["Order"].end_lineno)],
+    }
+    return data
+
+
 def main() -> None:
     out = {}
     for f in sorted((ROOT / "results").glob("*.json")):
@@ -39,6 +72,7 @@ def main() -> None:
         "old": project("old-2019", ["orders", "tests"], ["orders/validation.py"]),
         "new": project("new-2026", ["src", "tests"], ["src/orders/models.py"]),
     }
+    out["trace"] = trace()
     (ROOT / "results" / "all.json").write_text(json.dumps(out, indent=1) + "\n")
     print("wrote results/all.json")
 

@@ -26,6 +26,10 @@ Apple M1 Pro, 16 GB, 2026-12-14. Medians of repeated runs; every raw run is in
 - `examples/old-2019/` and `examples/new-2026/` — the same small orders API built
   both ways (Flask + hand validation + pandas vs FastAPI + Pydantic + DuckDB).
   Both pass the same tests.
+- `examples/new-2026/trace_order.py` — sends one valid and one invalid order
+  through the 2026 app and prints the data at each stage (comes in → checked at
+  the edge → your code → goes out). The page's "One order, traced" section is
+  drawn from its real output (`uv run python trace_order.py`).
 - `site/index.html` — the page, a single file with the results embedded.
 
 ## Run it yourself
