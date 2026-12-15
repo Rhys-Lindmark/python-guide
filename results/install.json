@@ -1,0 +1,122 @@
+{
+  "machine": {
+    "cpu": "Apple M1 Pro",
+    "cores": 8,
+    "ram_gb": 16,
+    "os": "Darwin 15.8.1",
+    "python_for_envs": "Python 3.12.16",
+    "date": "2026-12-14"
+  },
+  "packages": [
+    "alembic==1.20.1",
+    "annotated-doc==0.0.7",
+    "annotated-types==0.8.0",
+    "anyio==4.16.0",
+    "ast-serialize==0.13.1",
+    "black==26.12.0",
+    "certifi==2026.11.20",
+    "click==8.5.1",
+    "duckdb==2.0.1",
+    "fastapi==0.168.1",
+    "flake8==7.5.0",
+    "h11==0.16.0",
+    "httpcore==1.0.9",
+    "httpx==0.29.0",
+    "idna==3.22",
+    "iniconfig==2.3.1",
+    "isort==9.0.2",
+    "librt==0.17.0",
+    "mako==1.4.3",
+    "markdown-it-py==4.3.0",
+    "markupsafe==3.0.4",
+    "mccabe==0.7.0",
+    "mdurl==0.1.2",
+    "mypy==2.4.1",
+    "mypy-extensions==1.2.0",
+    "numpy==2.5.5",
+    "opentelemetry-api==1.46.1",
+    "packaging==26.4",
+    "pandas==3.1.2",
+    "pathspec==1.1.1",
+    "platformdirs==4.15.0",
+    "pluggy==1.7.0",
+    "polars==2.2.0",
+    "polars-runtime-32==2.2.0",
+    "pyarrow==26.0.1",
+    "pycodestyle==2.15.0",
+    "pydantic==2.14.4",
+    "pydantic-core==2.50.5",
+    "pydantic-settings==2.16.4",
+    "pyflakes==4.1.0",
+    "pygments==2.21.0",
+    "pytest==9.2.0",
+    "python-dateutil==4.0.0",
+    "python-dotenv==1.2.4",
+    "pytokens==0.4.1",
+    "rich==15.0.0",
+    "ruff==0.17.7",
+    "shellingham==1.5.4",
+    "sqlalchemy==2.1.10",
+    "starlette==1.10.0",
+    "structlog==26.1.0",
+    "ty==1.4.0",
+    "typer==0.29.3",
+    "typing-extensions==4.16.0",
+    "typing-inspection==0.4.5",
+    "tzdata==2026.6",
+    "uvicorn==0.57.0"
+  ],
+  "versions": {
+    "pip": "pip 26.3 (python 3.12)",
+    "pip-tools": "pip-compile, version 7.7.0",
+    "uv": "uv 0.13.12 (Homebrew 2026-12-01 aarch64-apple-darwin)"
+  },
+  "resolve_old": {
+    "median_s": 7.059,
+    "runs_s": [
+      8.128,
+      7.007,
+      7.059
+    ]
+  },
+  "resolve_new": {
+    "median_s": 0.695,
+    "runs_s": [
+      0.703,
+      0.687,
+      0.695
+    ]
+  },
+  "install_cold_old": {
+    "median_s": 29.934,
+    "runs_s": [
+      28.887,
+      31.769,
+      29.934
+    ]
+  },
+  "install_cold_new": {
+    "median_s": 7.433,
+    "runs_s": [
+      14.47,
+      7.433,
+      5.888
+    ]
+  },
+  "install_warm_old": {
+    "median_s": 18.991,
+    "runs_s": [
+      18.838,
+      19.012,
+      18.991
+    ]
+  },
+  "install_warm_new": {
+    "median_s": 0.322,
+    "runs_s": [
+      0.322,
+      0.308,
+      0.323
+    ]
+  }
+}

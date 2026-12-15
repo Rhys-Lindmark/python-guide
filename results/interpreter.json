@@ -1,0 +1,67 @@
+{
+  "machine": {
+    "cpu": "Apple M1 Pro",
+    "cores": 8,
+    "ram_gb": 16,
+    "os": "Darwin 15.8.1",
+    "python_for_envs": "Python 3.12.16",
+    "date": "2026-12-14"
+  },
+  "results": {
+    "3.8": {
+      "version": "3.8.20",
+      "kernels": {
+        "float math (n-body)": 0.9703,
+        "function calls (fib)": 0.0405,
+        "dicts & strings": 0.3599,
+        "objects & attributes": 0.5284
+      },
+      "total_s": 1.899,
+      "speedup_vs_3.8": 1.0
+    },
+    "3.10": {
+      "version": "3.10.22",
+      "kernels": {
+        "float math (n-body)": 0.9782,
+        "function calls (fib)": 0.0424,
+        "dicts & strings": 0.3437,
+        "objects & attributes": 0.4728
+      },
+      "total_s": 1.837,
+      "speedup_vs_3.8": 1.03
+    },
+    "3.12": {
+      "version": "3.12.16",
+      "kernels": {
+        "float math (n-body)": 0.711,
+        "function calls (fib)": 0.0232,
+        "dicts & strings": 0.279,
+        "objects & attributes": 0.3035
+      },
+      "total_s": 1.317,
+      "speedup_vs_3.8": 1.44
+    },
+    "3.13": {
+      "version": "3.13.18",
+      "kernels": {
+        "float math (n-body)": 0.7641,
+        "function calls (fib)": 0.0286,
+        "dicts & strings": 0.2886,
+        "objects & attributes": 0.2541
+      },
+      "total_s": 1.335,
+      "speedup_vs_3.8": 1.42
+    },
+    "3.14": {
+      "version": "3.14.10",
+      "kernels": {
+        "float math (n-body)": 0.7251,
+        "function calls (fib)": 0.0193,
+        "dicts & strings": 0.2654,
+        "objects & attributes": 0.2791
+      },
+      "total_s": 1.289,
+      "speedup_vs_3.8": 1.47
+    }
+  }
+}

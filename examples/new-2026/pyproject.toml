@@ -1,0 +1,30 @@
+[project]
+name = "orders"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "pydantic[email]>=2.10",
+    "pydantic-settings>=2.6",
+    "duckdb>=1.1",
+    "typer>=0.15",
+]
+
+[project.scripts]
+orders = "orders.cli:app"
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.28", "ruff>=0.8", "ty"]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.20"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

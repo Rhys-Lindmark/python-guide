@@ -1,0 +1,78 @@
+{
+  "machine": {
+    "cpu": "Apple M1 Pro",
+    "cores": 8,
+    "ram_gb": 16,
+    "os": "Darwin 15.8.1",
+    "python_for_envs": "Python 3.12.16",
+    "date": "2026-12-14"
+  },
+  "rows": 10000000,
+  "file_mb": {
+    "orders.csv": 386,
+    "orders.parquet": 120
+  },
+  "versions": {
+    "pandas": "3.1.2",
+    "polars": "2.2.0",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1"
+  },
+  "answer": "82799183.0",
+  "results": {
+    "pandas/csv": {
+      "median_s": 2.011,
+      "runs_s": [
+        2.472,
+        1.952,
+        2.011
+      ],
+      "peak_mb": 1676
+    },
+    "polars/csv": {
+      "median_s": 0.571,
+      "runs_s": [
+        0.665,
+        0.559,
+        0.571
+      ],
+      "peak_mb": 521
+    },
+    "duckdb/csv": {
+      "median_s": 0.466,
+      "runs_s": [
+        0.476,
+        0.463,
+        0.466
+      ],
+      "peak_mb": 378
+    },
+    "pandas/parquet": {
+      "median_s": 1.891,
+      "runs_s": [
+        4.846,
+        1.891,
+        1.868
+      ],
+      "peak_mb": 1882
+    },
+    "polars/parquet": {
+      "median_s": 0.485,
+      "runs_s": [
+        0.597,
+        0.481,
+        0.485
+      ],
+      "peak_mb": 218
+    },
+    "duckdb/parquet": {
+      "median_s": 0.232,
+      "runs_s": [
+        0.243,
+        0.232,
+        0.224
+      ],
+      "peak_mb": 130
+    }
+  }
+}

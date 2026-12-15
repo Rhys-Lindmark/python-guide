@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python in 2026</title>
+<meta name="description" content="The 2019 Python stack and the 2026 stack, benchmarked on the same jobs on one laptop: installs, linting, type checks, a 10-million-row query and data validation. Plus a map of where uv, ruff, Pydantic, FastAPI and DuckDB sit.">
+<link rel="canonical" href="https://ai.rhyslindmark.com/python">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1320);--ink:light-dark(#0e1a2b,#e6ebf2);--mute:light-dark(#566375,#9aa8ba);
+--line:light-dark(#dfe5ec,#22324a);--soft:light-dark(#f2f5f9,#111d30);
+--blue:light-dark(#306998,#1f4e79);--blue2:light-dark(#3776ab,#4b8bc4);--yel:#ffd43b;--yelink:light-dark(#8a6a00,#ffd43b);
+--old:light-dark(#aab4c0,#56657a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5vw,54px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;margin-bottom:12px}
+h3{font-size:19px;font-weight:700;margin-bottom:6px;letter-spacing:-.01em}
+p{margin:0 0 14px;max-width:68ch}
+a{color:inherit;text-underline-offset:3px}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+
+/* hero */
+.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:28px;opacity:.9}
+.top a{text-decoration:none}.top a:hover{text-decoration:underline}
+.deck{font-size:18px;opacity:.92;margin-top:16px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:28px}
+.fig b{display:block;font-size:clamp(34px,4.2vw,48px);font-weight:800;color:var(--yel);line-height:1}
+.fig span{font-size:14.5px;opacity:.92}
+.chart{background:rgba(0,0,0,.16);border-radius:14px;padding:clamp(16px,2.4vw,26px)}
+.chart h3{font-size:16px;font-weight:600;margin-bottom:14px}
+.key{display:flex;gap:16px;font-size:13.5px;margin-bottom:12px;flex-wrap:wrap}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.task{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:4px 14px;padding:7px 0;border-top:1px solid rgba(255,255,255,.14);font-size:14px}
+.task>div:first-child{line-height:1.3}
+.pair{display:grid;gap:3px}
+.bar{display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap}
+.bar s{display:block;height:12px;border-radius:3px;text-decoration:none;flex:none;min-width:3px}
+.hero .o s{background:rgba(255,255,255,.42)}.hero .n s{background:var(--yel)}
+.hero .n{font-weight:700}
+.total{display:flex;justify-content:space-between;gap:10px;border-top:1px solid rgba(255,255,255,.3);padding-top:10px;margin-top:4px;font-weight:700;flex-wrap:wrap}
+.total em{font-style:normal;color:var(--yel)}
+
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px 22px;padding:10px max(5vw,16px);white-space:nowrap}
+nav.toc a{text-decoration:none;font-size:14.5px;font-weight:600;color:var(--mute);padding:8px 0;flex:none}
+nav.toc a:hover{color:var(--ink)}
+
+/* map */
+.seg{display:inline-flex;border:2px solid var(--blue2);border-radius:999px;overflow:hidden;margin:6px 0 22px}
+.seg button{font:600 16px Inter,sans-serif;border:0;background:transparent;color:var(--blue2);padding:10px 22px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue2);color:#fff}
+.seg button:focus-visible{outline:3px solid var(--yel);outline-offset:-3px}
+.zone{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:18px}
+.zone>h3{font-size:15px;color:var(--mute);font-weight:600;letter-spacing:0;margin-bottom:12px}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.tile{background:var(--soft);border-radius:10px;padding:10px 12px;position:relative;transition:background .25s}
+.tile .r{font-size:12.5px;color:var(--mute);font-weight:600;line-height:1.3}
+.tile .t{font-weight:700;font-size:15px;line-height:1.3;margin-top:3px}
+.tile .w{font-size:13px;color:var(--mute);margin-top:3px;line-height:1.3}
+.tile.ch{background:light-dark(#fff6cf,#2e2a12);box-shadow:inset 0 0 0 1.5px light-dark(#e8c21f,#8a7414)}
+.tile.duck{box-shadow:inset 0 0 0 2.5px var(--blue2)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,.8fr) 34px minmax(0,1fr) 34px minmax(0,1.15fr);align-items:stretch}
+.col{display:grid;gap:10px;align-content:start}
+.col>h4{margin:0 0 2px;font-size:14px;font-weight:700}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:20px}
+.gate .tile{background:var(--blue2);color:#fff;min-height:100%}
+.gate .tile .r,.gate .tile .w{color:rgba(255,255,255,.85)}
+.gate .tile.ch{box-shadow:inset 0 0 0 3px var(--yel)}
+.gate{display:grid}
+.gatecap{font-size:13px;color:var(--mute);margin-top:8px}
+
+.duckbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;margin-top:8px;align-items:center}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);gap:10px 0;align-items:center;font-size:14px}
+.node{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);line-height:1.35}
+.node b{display:block;font-size:15px}
+.node.hl{border-color:var(--blue2);box-shadow:0 0 0 3px light-dark(#dbe8f5,#16304d)}
+.edge{text-align:center;font-size:12.5px;color:var(--mute);line-height:1.2;padding:0 4px}
+.edge.l:before,.edge.r:before{display:block;font-size:18px}
+.edge.l:before{content:"←"}.edge.r:before{content:"→"}
+
+/* consolidation */
+.merge{display:grid;gap:12px}
+.mrow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.mrow>b{font-size:24px;font-weight:800;color:var(--blue2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--soft);border-radius:6px;padding:4px 9px;font-size:14px;color:var(--mute);text-decoration:line-through;text-decoration-color:light-dark(#c9a400,#8a7414)}
+.big{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1;color:var(--blue2)}
+.twocol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,4vw,56px)}
+
+/* benchmarks */
+.benches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 44px}
+.bench{padding-top:18px;border-top:2px solid var(--ink)}
+.bench h3{font-size:20px}
+.bench .q{font-size:14.5px;color:var(--mute);margin-bottom:12px}
+.rows{display:grid;gap:7px;margin-bottom:10px}
+.row{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr);gap:10px;align-items:center;font-size:14px;line-height:1.25}
+.row .bar s{height:16px}
+.row.o s{background:var(--old)}.row.n s{background:var(--yel)}.row.m s{background:var(--blue2)}
+.row.n .bar{font-weight:700}
+.note{font-size:13.5px;color:var(--mute);margin:0}
+
+/* same app */
+.trees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.tree h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.tree ul{list-style:none;margin:10px 0 0;padding:12px 14px;background:var(--soft);border-radius:10px;font:13.5px/1.75 "JetBrains Mono",monospace}
+.tree li.cf{color:var(--ink);font-weight:600}
+.tree li.gen{color:var(--mute)}
+.tree li.src{color:var(--mute)}
+.tree li small{font:12.5px Inter,sans-serif;color:var(--mute);margin-left:6px}
+.stat{display:flex;gap:28px;flex-wrap:wrap;margin:6px 0 4px}
+.stat div b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.stat div span{font-size:13.5px;color:var(--mute)}
+.code{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+.cblock{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.cbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px 6px 14px;background:var(--soft);font-size:13.5px;font-weight:600}
+.cbar button{font:600 13.5px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:7px;padding:0 12px;min-height:36px;cursor:pointer}
+.cblock pre{margin:0;padding:14px;line-height:1.55;flex:1;max-height:560px}
+
+/* idioms */
+.idioms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+.id{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);gap:8px;padding:11px 0;border-top:1px solid var(--line);align-items:baseline;font-size:14.5px}
+.id .a{color:var(--mute)}.id .b{font-weight:600}
+.id i{font-style:normal;color:var(--mute);text-align:center}
+.id p{grid-column:1/-1;margin:2px 0 0;font-size:13.5px;color:var(--mute)}
+
+.method{background:var(--soft)}
+.method .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 44px}
+.method li{margin-bottom:8px;font-size:15px}
+.method ul{padding-left:18px;margin:0}
+.run{background:var(--bg);border:1px solid var(--line);border-radius:10px;margin-top:18px}
+.run pre{margin:0;padding:14px;line-height:1.6}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:10px 22px;flex-wrap:wrap;justify-content:space-between}
+
+@media (max-width:980px){
+ .hero .wrap,.twocol,.duckbox{grid-template-columns:minmax(0,1fr)}
+ .app{grid-template-columns:minmax(0,1fr)}
+ .arrow{transform:rotate(90deg);height:30px}
+ .benches,.idioms,.method .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+ .trees,.code{grid-template-columns:minmax(0,1fr)}
+ .task{grid-template-columns:minmax(0,1fr)}
+ .flow{grid-template-columns:minmax(0,1fr)}
+ .edge.r:before{content:"↓"}.edge.l:before{content:"↑"}.flow .sp{display:none}
+ .mrow{grid-template-columns:minmax(0,1fr);gap:6px}
+ .row{grid-template-columns:minmax(0,1fr);gap:2px}
+ .id{grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <div class="top"><a href="https://ai.rhyslindmark.com/">Rhys / AI</a><a href="https://github.com/Rhys-Lindmark/python-guide">Code and raw results on GitHub</a></div>
+   <h1>Modern Python tools cut a 90-second wait to about 10 seconds</h1>
+   <p class="deck">I ran a 2019-era Python setup and a 2026 one on the same jobs on the same laptop: lock and install packages, lint 700,000 lines, type-check, query 10 million rows, validate 100,000 records. Same Python version for both sides, same pinned packages.</p>
+   <div class="figs" id="figs"></div>
+  </div>
+  <div class="chart">
+   <h3>Seconds of waiting, same job on each stack</h3>
+   <div class="key"><span><i style="background:rgba(255,255,255,.42)"></i>2019 stack</span><span><i style="background:#ffd43b"></i>2026 stack</span></div>
+   <div id="tasks"></div>
+  </div>
+ </div>
+</header>
+
+<nav class="toc" aria-label="Sections"><div class="wrap scroll">
+ <a href="#map">Where everything sits</a><a href="#tools">A dozen tools became three</a><a href="#bench">The benchmarks</a><a href="#same-app">Same app, twice</a><a href="#idioms">Habits that changed</a><a href="#method">Method</a>
+</div></nav>
+
+<section class="band" id="map">
+ <div class="wrap">
+  <h2>Where everything sits</h2>
+  <p>A Python project has two halves. The <b>toolchain</b> works on your code while you write it. The <b>running app</b> takes data in, checks it, works on it and sends it out. Switch years to see what replaced what; changed slots turn yellow.</p>
+  <div class="seg" role="group" aria-label="Show stack for year"><button id="y19" aria-pressed="false">2019</button><button id="y26" aria-pressed="true">2026</button></div>
+  <div class="zone"><h3>Toolchain: works on your code while you write it</h3><div class="tools" id="tc"></div></div>
+  <div class="zone"><h3>Running app: how data moves through it</h3>
+   <div class="app">
+    <div class="col" id="cin"><h4>Comes in</h4></div><div class="arrow" aria-hidden="true">→</div>
+    <div class="col gate"><h4>Checked at the edge</h4><div id="cgate" class="gate"></div><div class="gatecap">Everything that crosses this line becomes a typed object, or a clear error.</div></div><div class="arrow" aria-hidden="true">→</div>
+    <div class="col" id="ccore"><h4>Your code</h4></div><div class="arrow" aria-hidden="true">→</div>
+    <div class="col" id="cout"><h4>Goes out</h4></div>
+   </div>
+  </div>
+
+  <div class="duckbox">
+   <div>
+    <h3 style="font-size:24px">So where does DuckDB sit?</h3>
+    <p>Beside your main database, not in place of it. Postgres takes the app's live writes one row at a time. DuckDB answers questions over millions of rows. It runs inside your Python process like SQLite: no server, no import step. It queries Parquet and CSV files where they already sit, and Polars does the same job as a dataframe library.</p>
+    <p class="mute small">In the benchmark below, DuckDB on Parquet answered a 10-million-row group-by in <b id="duckt"></b> using <b id="duckm"></b> of memory; pandas on CSV took <b id="pdt"></b> and <b id="pdm"></b>.</p>
+   </div>
+   <div class="flow" aria-label="Data flow: the app writes to Postgres, events are exported to Parquet files, DuckDB reads those files in-process for dashboards and analysis">
+    <div class="node"><b>Your app</b>FastAPI + Pydantic</div><div class="edge r">writes rows</div><div class="node"><b>Postgres</b>via SQLAlchemy 2.0</div>
+    <div class="node"><b>Dashboards, notebooks, /stats</b>ask big questions</div><div class="edge l">answers in-process</div><div class="node hl"><b>DuckDB or Polars</b>inside Python, no server</div>
+    <div class="sp"></div><div class="sp"></div><div class="edge">↑ reads files directly</div>
+    <div class="sp"></div><div class="sp"></div><div class="node"><b>Parquet files</b>exports, logs, events (disk or S3)</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="tools" style="background:var(--soft)">
+ <div class="wrap twocol">
+  <div>
+   <h2>A dozen tools became three</h2>
+   <p>The old toolchain was a stack of single-purpose tools, each with its own config file and its own speed. Astral rewrote most of them in Rust and merged them: <b>uv</b> manages Python itself, environments, installs, locking and one-off tools; <b>ruff</b> formats and lints. Type checking is the newest piece, with ty in public release and Pyright the mature choice.</p>
+   <div class="stat"><div><b id="cfgOld"></b><span>hand-written config files, 2019 sample app</span></div><div><b id="cfgNew"></b><span>in the 2026 one</span></div></div>
+  </div>
+  <div class="merge" id="merge"></div>
+ </div>
+</section>
+
+<section class="band" id="bench">
+ <div class="wrap">
+  <h2>The benchmarks</h2>
+  <p>Each row is the median of repeated runs on one machine (<span id="mach"></span>). Grey is the 2019 tool, yellow the 2026 tool, blue the alternatives. The scripts and every raw run time are <a href="https://github.com/Rhys-Lindmark/python-guide/tree/main/results">on GitHub</a>.</p>
+  <div class="benches" id="benches"></div>
+ </div>
+</section>
+
+<section class="band" id="same-app" style="background:var(--soft)">
+ <div class="wrap">
+  <h2>Same app, twice</h2>
+  <p>A small orders API built both ways: take an order over HTTP, reject bad input, and report revenue by category from a file. Both versions pass the same two tests. The difference is mostly in what surrounds the code: the old one needs a config file per tool.</p>
+  <div class="trees" id="trees"></div>
+  <div class="code" id="code"></div>
+ </div>
+</section>
+
+<section class="band" id="idioms">
+ <div class="wrap">
+  <h2>Habits that changed</h2>
+  <p>Beyond tools, the house style moved. These are the defaults you'll see in well-kept codebases now.</p>
+  <div class="idioms" id="idl"></div>
+ </div>
+</section>
+
+<section class="band method" id="method">
+ <div class="wrap">
+  <h2>Method and caveats</h2>
+  <div class="cols">
+   <ul>
+    <li><b>One laptop, one day.</b> <span id="mach2"></span>. Absolute times will differ on your machine; the ratios should hold roughly.</li>
+    <li><b>Installs</b> use the same interpreter and the same pinned list of <span id="npk"></span> packages for pip and uv. Cold runs download from PyPI over a home connection, so network speed is part of them. Warm runs reuse a filled cache, which is the everyday case.</li>
+    <li><b>Linting</b> matches rule sets: flake8's defaults against ruff's E, F and W rules, isort against ruff's I rules, black against ruff format. Ruff can run hundreds more rules at about the same speed.</li>
+    <li><b>Type checkers</b> don't report identical errors, so this compares time only. mypy's cache makes a repeat run fast; the cold run is what CI and fresh checkouts pay.</li>
+   </ul>
+   <ul>
+    <li><b>Dataframes:</b> each engine runs in a fresh process, so start-up and file reading count. All six runs must return the same answer or the script fails.</li>
+    <li><b>Pydantic</b> v1 and v2 validate the same nested model against the same data in separate environments.</li>
+    <li><b>Python versions</b> run four small pure-Python kernels, best of five. This is a quick check, not the official pyperformance suite; on it 3.13 was a touch slower than 3.12.</li>
+    <li><b>Run it yourself.</b> The harness takes about ten minutes and writes the JSON this page is drawn from.</li>
+   </ul>
+  </div>
+  <div class="run"><div class="cbar"><span>Reproduce</span><button data-copy="rep">Copy</button></div><pre id="rep">git clone https://github.com/Rhys-Lindmark/python-guide
+cd python-guide/bench
+uv run --no-project --python 3.12 python run_all.py
+uv run --no-project python export.py</pre></div>
+ </div>
+</section>
+
+<footer><div class="wrap"><a href="https://ai.rhyslindmark.com/">More projects at ai.rhyslindmark.com</a><span>Benchmarked <span id="date"></span> · <a href="https://github.com/Rhys-Lindmark/python-guide">MIT-licensed source</a></span></div></footer>
+
+<script id="data" type="application/json">/*DATA*/{"dataframes":{"machine":{"cpu":"Apple M1 Pro","cores":8,"ram_gb":16,"os":"Darwin 15.8.1","python_for_envs":"Python 3.12.16","date":"2026-12-14"},"rows":10000000,"file_mb":{"orders.csv":386,"orders.parquet":120},"versions":{"pandas":"3.1.2","polars":"2.2.0","duckdb":"2.0.1","pyarrow":"26.0.1"},"answer":"82799183.0","results":{"pandas/csv":{"median_s":2.011,"runs_s":[2.472,1.952,2.011],"peak_mb":1676},"polars/csv":{"median_s":0.571,"runs_s":[0.665,0.559,0.571],"peak_mb":521},"duckdb/csv":{"median_s":0.466,"runs_s":[0.476,0.463,0.466],"peak_mb":378},"pandas/parquet":{"median_s":1.891,"runs_s":[4.846,1.891,1.868],"peak_mb":1882},"polars/parquet":{"median_s":0.485,"runs_s":[0.597,0.481,0.485],"peak_mb":218},"duckdb/parquet":{"median_s":0.232,"runs_s":[0.243,0.232,0.224],"peak_mb":130}}},"install":{"machine":{"cpu":"Apple M1 Pro","cores":8,"ram_gb":16,"os":"Darwin 15.8.1","python_for_envs":"Python 3.12.16","date":"2026-12-14"},"packages":["alembic==1.20.1","annotated-doc==0.0.7","annotated-types==0.8.0","anyio==4.16.0","ast-serialize==0.13.1","black==26.12.0","certifi==2026.11.20","click==8.5.1","duckdb==2.0.1","fastapi==0.168.1","flake8==7.5.0","h11==0.16.0","httpcore==1.0.9","httpx==0.29.0","idna==3.22","iniconfig==2.3.1","isort==9.0.2","librt==0.17.0","mako==1.4.3","markdown-it-py==4.3.0","markupsafe==3.0.4","mccabe==0.7.0","mdurl==0.1.2","mypy==2.4.1","mypy-extensions==1.2.0","numpy==2.5.5","opentelemetry-api==1.46.1","packaging==26.4","pandas==3.1.2","pathspec==1.1.1","platformdirs==4.15.0","pluggy==1.7.0","polars==2.2.0","polars-runtime-32==2.2.0","pyarrow==26.0.1","pycodestyle==2.15.0","pydantic==2.14.4","pydantic-core==2.50.5","pydantic-settings==2.16.4","pyflakes==4.1.0","pygments==2.21.0","pytest==9.2.0","python-dateutil==4.0.0","python-dotenv==1.2.4","pytokens==0.4.1","rich==15.0.0","ruff==0.17.7","shellingham==1.5.4","sqlalchemy==2.1.10","starlette==1.10.0","structlog==26.1.0","ty==1.4.0","typer==0.29.3","typing-extensions==4.16.0","typing-inspection==0.4.5","tzdata==2026.6","uvicorn==0.57.0"],"versions":{"pip":"pip 26.3 (python 3.12)","pip-tools":"pip-compile, version 7.7.0","uv":"uv 0.13.12 (Homebrew 2026-12-01 aarch64-apple-darwin)"},"resolve_old":{"median_s":7.059,"runs_s":[8.128,7.007,7.059]},"resolve_new":{"median_s":0.695,"runs_s":[0.703,0.687,0.695]},"install_cold_old":{"median_s":29.934,"runs_s":[28.887,31.769,29.934]},"install_cold_new":{"median_s":7.433,"runs_s":[14.47,7.433,5.888]},"install_warm_old":{"median_s":18.991,"runs_s":[18.838,19.012,18.991]},"install_warm_new":{"median_s":0.322,"runs_s":[0.322,0.308,0.323]}},"interpreter":{"machine":{"cpu":"Apple M1 Pro","cores":8,"ram_gb":16,"os":"Darwin 15.8.1","python_for_envs":"Python 3.12.16","date":"2026-12-14"},"results":{"3.8":{"version":"3.8.20","kernels":{"float math (n-body)":0.9703,"function calls (fib)":0.0405,"dicts & strings":0.3599,"objects & attributes":0.5284},"total_s":1.899,"speedup_vs_3.8":1.0},"3.10":{"version":"3.10.22","kernels":{"float math (n-body)":0.9782,"function calls (fib)":0.0424,"dicts & strings":0.3437,"objects & attributes":0.4728},"total_s":1.837,"speedup_vs_3.8":1.03},"3.12":{"version":"3.12.16","kernels":{"float math (n-body)":0.711,"function calls (fib)":0.0232,"dicts & strings":0.279,"objects & attributes":0.3035},"total_s":1.317,"speedup_vs_3.8":1.44},"3.13":{"version":"3.13.18","kernels":{"float math (n-body)":0.7641,"function calls (fib)":0.0286,"dicts & strings":0.2886,"objects & attributes":0.2541},"total_s":1.335,"speedup_vs_3.8":1.42},"3.14":{"version":"3.14.10","kernels":{"float math (n-body)":0.7251,"function calls (fib)":0.0193,"dicts & strings":0.2654,"objects & attributes":0.2791},"total_s":1.289,"speedup_vs_3.8":1.47}}},"lint":{"machine":{"cpu":"Apple M1 Pro","cores":8,"ram_gb":16,"os":"Darwin 15.8.1","python_for_envs":"Python 3.12.16","date":"2026-12-14"},"versions":{"black":"black, 26.12.0 (compiled: yes)","isort":"9.0.2 (compiled yes)","flake8":"7.5.0","mypy":"mypy 2.4.1 (compiled: yes)","ruff":"ruff 0.17.7","ty":"ty 1.4.0 (d4c667b08 2026-12-10)","pyright":"pyright 1.1.414"},"lint_target":{"package":"pandas","files":1440,"lines":710712},"lint_old":{"black":{"median_s":17.954,"runs_s":[18.196,16.969,17.954]},"isort":{"median_s":2.134,"runs_s":[2.134,2.141,2.123]},"flake8":{"median_s":9.514,"runs_s":[8.749,10.551,9.514]}},"lint_new":{"ruff check":{"median_s":0.48,"runs_s":[0.535,0.472,0.48]},"ruff format":{"median_s":0.173,"runs_s":[0.173,0.16,0.211]}},"files_seen":{"black":"94 files would be reformatted, 1346 files would be left unchanged.","ruff format":"1 file would be reformatted, 1439 files already formatted"},"type_target":{"package":"rich","files":100,"lines":38515},"types":{"mypy":{"median_s":1.252,"runs_s":[1.465,1.252,1.167]},"mypy (warm cache)":{"median_s":0.151,"runs_s":[0.153,0.15,0.151]},"pyright":{"median_s":5.155,"runs_s":[5.106,5.155,5.243]},"ty":{"median_s":0.129,"runs_s":[0.148,0.129,0.121]}}},"validation":{"machine":{"cpu":"Apple M1 Pro","cores":8,"ram_gb":16,"os":"Darwin 15.8.1","python_for_envs":"Python 3.12.16","date":"2026-12-14"},"records":100000,"old":{"version":"1.10.27","dict_s":1.581,"json_s":2.594},"new":{"version":"2.14.4","dict_s":0.582,"json_s":0.444}},"examples":{"old":{"tree":[".isort.cfg",".pre-commit-config.yaml",".python-version","MANIFEST.in","README.md","mypy.ini","orders/__init__.py","orders/app.py","orders/cli.py","orders/config.py","orders/stats.py","orders/validation.py","pyproject.toml","requirements-dev.in","requirements-dev.txt","requirements.in","requirements.txt","setup.cfg","setup.py","tests/test_app.py","tox.ini"],"config_files":[{"path":".isort.cfg","lines":4,"generated":false},{"path":".pre-commit-config.yaml","lines":13,"generated":false},{"path":".python-version","lines":1,"generated":false},{"path":"MANIFEST.in","lines":2,"generated":false},{"path":"mypy.ini","lines":7,"generated":false},{"path":"pyproject.toml","lines":3,"generated":false},{"path":"requirements-dev.in","lines":8,"generated":false},{"path":"requirements-dev.txt","lines":101,"generated":true},{"path":"requirements.in","lines":4,"generated":false},{"path":"requirements.txt","lines":43,"generated":true},{"path":"setup.cfg","lines":11,"generated":false},{"path":"setup.py","lines":13,"generated":false},{"path":"tox.ini","lines":13,"generated":false}],"lockfiles":["requirements-dev.txt","requirements.txt"],"app_lines":117,"snippets":{"orders/validation.py":"from datetime import datetime\n\nfrom orders import config\n\nCATEGORIES = {\"books\", \"games\", \"music\", \"tools\"}\n\n\nclass ValidationError(Exception):\n    def __init__(self, errors):\n        super().__init__(\"invalid order\")\n        self.errors = errors\n\n\ndef validate_order(data):\n    \"\"\"Check a JSON body by hand and return a cleaned dict.\"\"\"\n    errors = {}\n    if not isinstance(data, dict):\n        raise ValidationError({\"__root__\": \"expected an object\"})\n\n    try:\n        user_id = int(data.get(\"user_id\"))\n        if user_id <= 0:\n            errors[\"user_id\"] = \"must be positive\"\n    except (TypeError, ValueError):\n        errors[\"user_id\"] = \"must be an integer\"\n        user_id = None\n\n    category = data.get(\"category\")\n    if category not in CATEGORIES:\n        errors[\"category\"] = \"must be one of %s\" % sorted(CATEGORIES)\n\n    try:\n        amount = float(data.get(\"amount\"))\n        if not 0 < amount <= config.MAX_AMOUNT:\n            errors[\"amount\"] = \"must be between 0 and %s\" % config.MAX_AMOUNT\n    except (TypeError, ValueError):\n        errors[\"amount\"] = \"must be a number\"\n        amount = None\n\n    email = data.get(\"email\")\n    if email is not None and (not isinstance(email, str) or \"@\" not in email):\n        errors[\"email\"] = \"must be an email address\"\n\n    created = data.get(\"created\")\n    if created is None:\n        created = datetime.utcnow()\n    else:\n        try:\n            created = datetime.fromisoformat(created)\n        except (TypeError, ValueError):\n            errors[\"created\"] = \"must be an ISO 8601 datetime\"\n\n    if errors:\n        raise ValidationError(errors)\n    return {\"user_id\": user_id, \"category\": category, \"amount\": amount,\n            \"email\": email, \"created\": created}\n"}},"new":{"tree":[".python-version","README.md","pyproject.toml","src/orders/__init__.py","src/orders/app.py","src/orders/cli.py","src/orders/config.py","src/orders/models.py","src/orders/stats.py","tests/test_app.py","uv.lock"],"config_files":[{"path":".python-version","lines":1,"generated":false},{"path":"pyproject.toml","lines":30,"generated":false},{"path":"uv.lock","lines":530,"generated":true}],"lockfiles":["uv.lock"],"app_lines":91,"snippets":{"src/orders/models.py":"from datetime import UTC, datetime\nfrom typing import Annotated, Literal\n\nfrom pydantic import BaseModel, EmailStr, Field\n\nfrom orders.config import settings\n\nCategory = Literal[\"books\", \"games\", \"music\", \"tools\"]\n\n\nclass OrderIn(BaseModel):\n    user_id: Annotated[int, Field(gt=0)]\n    category: Category\n    amount: Annotated[float, Field(gt=0, le=settings.max_amount)]\n    email: EmailStr | None = None\n    created: datetime = Field(default_factory=lambda: datetime.now(UTC))\n\n\nclass Order(OrderIn):\n    id: int\n\n\nclass CategoryRevenue(BaseModel):\n    category: str\n    revenue: float\n    orders: int\n"}}}}/*END*/</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent.replace('/*DATA*/', '').replace('/*END*/', ''));
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sec = s => (s >= 10 ? s.toFixed(0) : s >= 1 ? s.toFixed(1) : s.toFixed(2)) + '\u00a0s';
+const x = (a, b) => { const r = a / b; return (r >= 10 ? Math.round(r) : r.toFixed(1)) + '×'; };
+const gb = mb => mb >= 1000 ? (mb / 1000).toFixed(1) + ' GB' : Math.round(mb) + ' MB';
+
+const I = D.install, L = D.lint, F = D.dataframes.results, V = D.validation, P = D.interpreter.results, E = D.examples;
+const lintOld = L.lint_old.black.median_s + L.lint_old.isort.median_s + L.lint_old.flake8.median_s;
+const lintNew = L.lint_new['ruff check'].median_s + L.lint_new['ruff format'].median_s;
+const lines = n => n >= 1e4 ? Math.round(n / 1e3) + 'k' : n.toLocaleString();
+
+/* hero */
+const tasks = [
+ ['Lock dependencies', I.resolve_old.median_s, I.resolve_new.median_s, 'pip-tools → uv'],
+ [`Fresh install, ${I.packages.length} packages`, I.install_cold_old.median_s, I.install_cold_new.median_s, 'pip → uv'],
+ ['Reinstall from cache', I.install_warm_old.median_s, I.install_warm_new.median_s, 'pip → uv'],
+ [`Lint + format ${lines(L.lint_target.lines)} lines`, lintOld, lintNew, 'black, isort, flake8 → ruff'],
+ [`Type-check ${lines(L.type_target.lines)} lines, cold`, L.types.mypy.median_s, L.types.ty.median_s, 'mypy → ty'],
+ ['Query 10M rows', F['pandas/csv'].median_s, F['duckdb/parquet'].median_s, 'pandas + CSV → DuckDB + Parquet'],
+ ['Validate 100k JSON records', V.old.json_s, V.new.json_s, 'Pydantic v1 → v2'],
+];
+const hmax = Math.max(...tasks.map(t => t[1]));
+const tOld = tasks.reduce((a, t) => a + t[1], 0), tNew = tasks.reduce((a, t) => a + t[2], 0);
+$('tasks').innerHTML = tasks.map(([l, o, n, how]) => `<div class="task"><div>${esc(l)}<div style="opacity:.7;font-size:12.5px">${esc(how)}</div></div><div class="pair">
+ <div class="bar o"><s style="width:${o / hmax * 78}%"></s>${sec(o)}</div>
+ <div class="bar n"><s style="width:${n / hmax * 78}%"></s>${sec(n)} · ${x(o, n)}</div></div></div>`).join('')
+ + `<div class="total"><span>All seven jobs</span><span>${sec(tOld)} → <em>${sec(tNew)}</em></span></div>`;
+$('figs').innerHTML = [
+ [x(lintOld, lintNew), 'faster lint and format with ruff'],
+ [x(I.install_warm_old.median_s, I.install_warm_new.median_s), 'faster reinstalls with uv (cached)'],
+ [x(F['pandas/csv'].median_s, F['duckdb/parquet'].median_s), `faster 10M-row query, ${x(F['pandas/csv'].peak_mb, F['duckdb/parquet'].peak_mb)} less memory`],
+ [x(V.old.json_s, V.new.json_s), 'faster JSON validation in Pydantic v2'],
+].map(([b, s]) => `<div class="fig"><b>${b}</b><span>${esc(s)}</span></div>`).join('');
+
+/* map */
+const TC = [
+ ['Python versions', 'pyenv', 'uv python'],
+ ['Virtual environments', 'virtualenv, venv', 'uv (makes .venv for you)'],
+ ['Install packages', 'pip', 'uv'],
+ ['Lock exact versions', 'pip-tools, Pipenv, Poetry', 'uv lock → uv.lock'],
+ ['Run a CLI tool once', 'pipx', 'uvx'],
+ ['Format', 'black + isort', 'ruff format'],
+ ['Lint', 'flake8 + plugins, pylint', 'ruff check'],
+ ['Type-check', 'mypy, often skipped', 'ty or Pyright, in CI'],
+ ['Test', 'pytest + tox', 'pytest via uv run'],
+ ['Project config', 'setup.py, setup.cfg, tox.ini, mypy.ini, .isort.cfg', 'pyproject.toml'],
+];
+const IN = [
+ ['HTTP requests', 'Flask', 'FastAPI'],
+ ['Command line', 'argparse', 'Typer'],
+ ['Settings, env vars', 'os.environ.get()', 'pydantic-settings'],
+ ['Files, webhooks, LLM output', 'json.loads() and hope', 'Pydantic model_validate_json'],
+];
+const GATE = [['Validation', 'hand-written if statements, marshmallow', 'Pydantic v2, core in Rust']];
+const CORE = [
+ ['Domain objects', 'dicts, namedtuples', 'dataclasses + type hints'],
+ ['Concurrency', 'threads, asyncio.gather', 'asyncio.TaskGroup, anyio'],
+ ['Paths and text', 'os.path, % formatting', 'pathlib, f-strings'],
+ ['Runtime', 'Python 3.8', 'Python 3.13 / 3.14'],
+];
+const OUT = [
+ ['Live database, writes', 'raw SQL, SQLAlchemy 1.x', 'SQLAlchemy 2.0 + Alembic → Postgres'],
+ ['Analytics over many rows', 'pandas + CSV', 'DuckDB / Polars on Parquet', 'duck'],
+ ['Calling other APIs', 'requests', 'httpx, sync and async'],
+ ['Calling LLMs', 'nothing yet', 'Pydantic AI, instructor'],
+ ['Logs', 'print(), logging', 'structlog, JSON lines'],
+];
+const tile = ([r, o, n, cls], y) => {
+ const ch = o !== n, now = y === 26 ? n : o;
+ return `<div class="tile${y === 26 && ch ? ' ch' : ''}${cls && y === 26 ? ' ' + cls : ''}"><div class="r">${esc(r)}</div><div class="t">${esc(now)}</div>${y === 26 && ch ? `<div class="w">was ${esc(o)}</div>` : ''}</div>`;
+};
+const heads = {};
+for (const id of ['cin', 'ccore', 'cout']) heads[id] = $(id).querySelector('h4').outerHTML;
+const draw = y => {
+ $('tc').innerHTML = TC.map(t => tile(t, y)).join('');
+ $('cin').innerHTML = heads.cin + IN.map(t => tile(t, y)).join('');
+ $('cgate').innerHTML = GATE.map(t => tile(t, y)).join('');
+ $('ccore').innerHTML = heads.ccore + CORE.map(t => tile(t, y)).join('');
+ $('cout').innerHTML = heads.cout + OUT.map(t => tile(t, y)).join('');
+ $('y19').setAttribute('aria-pressed', y === 19); $('y26').setAttribute('aria-pressed', y === 26);
+};
+$('y19').onclick = () => draw(19); $('y26').onclick = () => draw(26);
+draw(26);
+$('duckt').textContent = sec(F['duckdb/parquet'].median_s); $('duckm').textContent = gb(F['duckdb/parquet'].peak_mb);
+$('pdt').textContent = sec(F['pandas/csv'].median_s); $('pdm').textContent = gb(F['pandas/csv'].peak_mb);
+
+/* consolidation */
+$('merge').innerHTML = [
+ ['uv', ['pyenv', 'virtualenv', 'pip', 'pip-tools', 'pipx', 'Poetry']],
+ ['ruff', ['black', 'isort', 'flake8', 'pylint', 'pyupgrade']],
+ ['ty', ['mypy']],
+].map(([n, olds]) => `<div class="mrow"><b>${n}</b><div class="chips">${olds.map(o => `<span>${o}</span>`).join('')}</div></div>`).join('');
+const hand = e => e.config_files.filter(c => !c.generated);
+$('cfgOld').textContent = hand(E.old).length; $('cfgNew').textContent = hand(E.new).length;
+
+/* benchmarks */
+const m = D.install.machine;
+$('mach').textContent = $('mach2').textContent = `${m.cpu}, ${m.cores} cores, ${m.ram_gb} GB`;
+$('npk').textContent = I.packages.length; $('date').textContent = m.date;
+const bars = (rows, unit = sec) => { const mx = Math.max(...rows.map(r => r[1]));
+ return `<div class="rows">${rows.map(([l, v, k, extra]) => `<div class="row ${k}"><div>${esc(l)}</div><div class="bar"><s style="width:${v / mx * 72}%"></s>${unit(v)}${extra ? ' · ' + esc(extra) : ''}</div></div>`).join('')}</div>`; };
+const B = [
+ [`uv locks ${x(I.resolve_old.median_s, I.resolve_new.median_s)} faster and reinstalls ${x(I.install_warm_old.median_s, I.install_warm_new.median_s)} faster`,
+  `Resolve, then install the same ${I.packages.length} pinned packages into a fresh environment.`,
+  bars([['pip-compile, resolve', I.resolve_old.median_s, 'o'], ['uv pip compile', I.resolve_new.median_s, 'n'],
+        ['pip, no cache', I.install_cold_old.median_s, 'o'], ['uv, no cache', I.install_cold_new.median_s, 'n'],
+        ['pip, cached', I.install_warm_old.median_s, 'o'], ['uv, cached', I.install_warm_new.median_s, 'n']]),
+  'Cold installs are mostly download time, which is why that gap is smallest. uv still wins there by downloading in parallel. Cached, uv links files from its cache instead of unpacking them again.'],
+ [`ruff checks ${lines(L.lint_target.lines)} lines in ${sec(lintNew)}, ${x(lintOld, lintNew)} faster`,
+  `Format-check, sort imports and lint the pandas source (${L.lint_target.files.toLocaleString()} files), no caches.`,
+  bars([['black --check', L.lint_old.black.median_s, 'o'], ['isort --check', L.lint_old.isort.median_s, 'o'], ['flake8', L.lint_old.flake8.median_s, 'o'],
+        ['ruff format --check', L.lint_new['ruff format'].median_s, 'n'], ['ruff check', L.lint_new['ruff check'].median_s, 'n']]),
+  'Fast enough to run on every save, which changes how you use it: problems get fixed while you type, not when CI fails.'],
+ [`ty type-checks in ${sec(L.types.ty.median_s)} with no cache`,
+  `Type-check the rich library (${L.type_target.files} files, ${lines(L.type_target.lines)} lines).`,
+  bars([['mypy, cold', L.types.mypy.median_s, 'o'], ['mypy, warm cache', L.types['mypy (warm cache)'].median_s, 'm'],
+        ['Pyright', L.types.pyright.median_s, 'm'], ['ty', L.types.ty.median_s, 'n']]),
+  'Honest read: mypy with a warm cache is already quick on repeat runs. The gain is on fresh checkouts and CI, and in the editor, where ty and Pyright answer as you type.'],
+ [`DuckDB on Parquet: ${x(F['pandas/csv'].median_s, F['duckdb/parquet'].median_s)} faster, ${x(F['pandas/csv'].peak_mb, F['duckdb/parquet'].peak_mb)} less memory`,
+  `Drop refunds, group 10 million orders by category, top 10 by revenue. File: ${D.dataframes.file_mb['orders.csv']} MB as CSV, ${D.dataframes.file_mb['orders.parquet']} MB as Parquet.`,
+  bars(['csv', 'parquet'].flatMap(f => ['pandas', 'polars', 'duckdb'].map(e => [`${e} · ${f}`, F[`${e}/${f}`].median_s, e === 'pandas' ? 'o' : f === 'parquet' && e === 'duckdb' ? 'n' : 'm', gb(F[`${e}/${f}`].peak_mb) + ' peak']))),
+  'Parquet helps the new engines most: they read only the two columns the query needs. pandas loads the whole table into memory either way.'],
+ [`Pydantic v2 validates JSON ${x(V.old.json_s, V.new.json_s)} faster`,
+  `${V.records.toLocaleString()} nested user records with an address, tags and a datetime.`,
+  bars([[`v${V.old.version.split('.')[0]}, from dicts`, V.old.dict_s, 'o'], [`v${V.new.version.split('.')[0]}, from dicts`, V.new.dict_s, 'n'],
+        [`v${V.old.version.split('.')[0]}, from raw JSON`, V.old.json_s, 'o'], [`v${V.new.version.split('.')[0]}, from raw JSON`, V.new.json_s, 'n']]),
+  'v2 moved validation into Rust (pydantic-core). Raw JSON gains most because v2 parses and validates in one pass instead of handing off to json.loads first.'],
+ [`Python itself got ${P['3.14']['speedup_vs_3.8']}× faster since 3.8`,
+  'The same four pure-Python kernels on each release: float math, function calls, dicts and strings, objects.',
+  bars(Object.entries(P).map(([v, r]) => [`Python ${v}`, r.total_s, v === '3.8' ? 'o' : v === '3.14' ? 'n' : 'm', r['speedup_vs_3.8'] + '×'])),
+  'Most of the jump came in 3.11 (the "Faster CPython" work). 3.13 added an optional build without the GIL for true multi-core threads, which this single-threaded test does not use.'],
+];
+$('benches').innerHTML = B.map(([h, q, b, n]) => `<div class="bench"><h3>${esc(h)}</h3><p class="q">${esc(q)}</p>${b}<p class="note">${esc(n)}</p></div>`).join('');
+
+/* same app */
+const tree = (e, label, sub) => {
+ const meta = Object.fromEntries(e.config_files.map(c => [c.path, c]));
+ const hc = hand(e), hl = hc.reduce((a, c) => a + c.lines, 0);
+ return `<div class="tree"><h3>${label}<span class="mute small">${sub}</span></h3>
+ <div class="stat"><div><b>${hc.length}</b><span>config files, ${hl} lines</span></div><div><b>${e.app_lines}</b><span>lines of app code</span></div></div>
+ <ul>${e.tree.map(p => { const c = meta[p]; const k = c ? (c.generated ? 'gen' : 'cf') : p === 'README.md' ? 'gen' : 'src';
+  return `<li class="${k}">${esc(p)}${c ? `<small>${c.generated ? 'generated lock, ' : ''}${c.lines} lines</small>` : ''}</li>`; }).join('')}</ul></div>`;
+};
+$('trees').innerHTML = tree(E.old, '2019', 'Flask, pip-tools, black, isort, flake8, mypy, tox') + tree(E.new, '2026', 'FastAPI, Pydantic, DuckDB, uv, ruff, ty');
+const snip = (e, title) => Object.entries(e.snippets).map(([p, s]) => `<div class="cblock"><div class="cbar"><span>${esc(title)}: ${esc(p)}</span><button data-copy="s-${esc(p)}">Copy</button></div><pre id="s-${esc(p)}">${esc(s.trimEnd())}</pre></div>`).join('');
+$('code').innerHTML = snip(E.old, 'Validation, 2019') + snip(E.new, 'Validation, 2026');
+
+/* idioms */
+$('idl').innerHTML = [
+ ['requirements.txt + setup.py', 'pyproject.toml + uv.lock', 'One file declares the project; the lock pins every transitive version.'],
+ ['source venv/bin/activate', 'uv run …', 'No activation step to forget; uv syncs the environment before each run.'],
+ ['Dicts passed everywhere', 'Typed models at the edges', 'Validate once where data enters, then trust the types inside.'],
+ ['Optional[List[str]]', 'list[str] | None', 'Built-in generics and | unions, Python 3.10+.'],
+ ['Types as documentation', 'Types checked in CI', 'A type checker runs on every push, and in the editor as you type.'],
+ ['os.path.join(a, b)', 'Path(a) / b', 'pathlib for every file path.'],
+ ['print() debugging in prod', 'Structured JSON logs', 'structlog, or logging with a JSON formatter.'],
+ ['pandas for every table', 'DuckDB / Polars for big reads', 'pandas is still fine for small data and plotting.'],
+ ['requests.get()', 'httpx.Client / AsyncClient', 'Same feel, plus async, HTTP/2 and timeouts by default.'],
+ ['Hand-parsed LLM text', 'LLM output into a Pydantic model', 'Pydantic AI and instructor retry until the output validates.'],
+].map(([a, b, p]) => `<div class="id"><span class="a">${esc(a)}</span><i>→</i><span class="b">${esc(b)}</span><p>${esc(p)}</p></div>`).join('');
+
+document.addEventListener('click', ev => {
+ const b = ev.target.closest('[data-copy]'); if (!b) return;
+ const t = document.getElementById(b.dataset.copy).textContent;
+ navigator.clipboard?.writeText(t).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); }, () => { b.textContent = 'Select and copy'; });
+});
+}
+</script>
+</body>
+</html>

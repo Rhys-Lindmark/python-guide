@@ -1,0 +1,23 @@
+# A typical "web API + data" project, runtime and dev tools.
+# Both installers get exactly this list (pinned to the same versions).
+fastapi
+uvicorn
+pydantic
+pydantic-settings
+sqlalchemy
+alembic
+httpx
+pandas
+polars
+duckdb
+pyarrow
+rich
+typer
+structlog
+pytest
+black
+isort
+flake8
+mypy
+ruff
+ty

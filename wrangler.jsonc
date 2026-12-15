@@ -1,0 +1,8 @@
+{
+  // Static site: site/index.html, mounted at https://ai.rhyslindmark.com/python
+  // by the rhyslindmark-website proxy (functions/_middleware.js, AI_SITES).
+  "name": "python-guide",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./site" },
+  "workers_dev": true
+}

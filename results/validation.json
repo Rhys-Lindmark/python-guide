@@ -1,0 +1,21 @@
+{
+  "machine": {
+    "cpu": "Apple M1 Pro",
+    "cores": 8,
+    "ram_gb": 16,
+    "os": "Darwin 15.8.1",
+    "python_for_envs": "Python 3.12.16",
+    "date": "2026-12-14"
+  },
+  "records": 100000,
+  "old": {
+    "version": "1.10.27",
+    "dict_s": 1.581,
+    "json_s": 2.594
+  },
+  "new": {
+    "version": "2.14.4",
+    "dict_s": 0.582,
+    "json_s": 0.444
+  }
+}
