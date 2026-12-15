@@ -1,0 +1,45 @@
+{
+  "machine": {
+    "cpu": "Apple M1 Pro",
+    "cores": 8,
+    "ram_gb": 16,
+    "os": "Darwin 15.8.4",
+    "python_for_envs": "Python 3.12.16",
+    "date": "2026-12-15"
+  },
+  "rows": [
+    {
+      "snippet": "A style slip",
+      "file": "style_bug.py",
+      "code": "from orders.models import OrderIn\n\n\ndef has_email(order: OrderIn) -> bool:\n    if order.email == None:\n        return False\n    return True",
+      "ruff": [
+        "SIM103 Return the condition `order.email != None` directly",
+        "E711 Comparison to `None` should be `cond is None`"
+      ],
+      "ty": [],
+      "pydantic": []
+    },
+    {
+      "snippet": "Code that breaks its own types",
+      "file": "type_bug.py",
+      "code": "from orders.models import OrderIn\n\norder = OrderIn(user_id=7, category=\"pets\", amount=12.5)",
+      "ruff": [],
+      "ty": [
+        "error[invalid-argument-type] Argument is incorrect: Expected `Literal[\"books\", \"games\", \"music\", \"tools\"]`, found `Literal[\"pets\"]`"
+      ],
+      "pydantic": [
+        "Input should be 'books', 'games', 'music' or 'tools' [type=literal_error, input_value='pets', input_type=str]"
+      ]
+    },
+    {
+      "snippet": "Bad data from outside",
+      "file": "data_bug.py",
+      "code": "from orders.models import OrderIn\n\nraw = '{\"user_id\": 7, \"category\": \"pets\", \"amount\": 12.5}'  # arrives over HTTP\norder = OrderIn.model_validate_json(raw)",
+      "ruff": [],
+      "ty": [],
+      "pydantic": [
+        "Input should be 'books', 'games', 'music' or 'tools' [type=literal_error, input_value='pets', input_type=str]"
+      ]
+    }
+  ]
+}
