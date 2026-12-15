@@ -814,5 +814,36 @@
     ],
     "flask_call_is_async": false,
     "flask_request_from": "werkzeug.wrappers.request"
+  },
+  "setup": {
+    "old": {
+      "commands": [
+        "python3.12 -m venv .venv",
+        ".venv/bin/pip install -q -r requirements.txt -r requirements-dev.txt",
+        ".venv/bin/pip install -q -e .",
+        ".venv/bin/pytest -q -p no:cacheprovider"
+      ],
+      "seconds": {
+        "median_s": 20.592,
+        "runs_s": [
+          20.53,
+          20.746,
+          20.592
+        ]
+      }
+    },
+    "new": {
+      "commands": [
+        "uv run pytest"
+      ],
+      "seconds": {
+        "median_s": 2.264,
+        "runs_s": [
+          2.29,
+          2.233,
+          2.264
+        ]
+      }
+    }
   }
 }

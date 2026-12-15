@@ -63,6 +63,19 @@ def trace() -> dict:
     return data
 
 
+def slim(out: dict) -> dict:
+    """The page needs summaries, not raw rows: drop per-repo rows and query chunks (kept on GitHub)."""
+    page = json.loads(json.dumps(out))
+    ad = page.get("adoption", {})
+    for k in ("repo_sample_top_pypi", "repo_sample_random_github"):
+        for drop in ("repos", "repos_columns", "by_package"):
+            ad.get(k, {}).pop(drop, None)
+    ad.get("installer_share", {}).pop("chunks", None)
+    for t in page.get("ownership", {}).get("tools", {}).values():
+        t["sources"] = t.get("sources", [])[:4]
+    return page
+
+
 def main() -> None:
     out = {}
     for f in sorted((ROOT / "results").glob("*.json")):
@@ -80,7 +93,8 @@ def main() -> None:
     page = ROOT / "site" / "index.html"
     html = page.read_text()
     start, end = html.index("/*DATA*/") + len("/*DATA*/"), html.index("/*END*/")
-    page.write_text(html[:start] + json.dumps(out, separators=(",", ":")).replace("</", "<\\/") + html[end:])
+    page.write_text(html[:start] + json.dumps(slim(out), separators=(",", ":")).replace("</", "<\\/")
+                    + html[end:])
     print("embedded results in site/index.html")
 
 

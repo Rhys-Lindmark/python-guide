@@ -1,0 +1,1137 @@
+{
+  "machine": {
+    "cpu": "Apple M1 Pro",
+    "cores": 8,
+    "ram_gb": 16,
+    "os": "Darwin 15.8.4",
+    "python_for_envs": "Python 3.12.16",
+    "date": "2026-12-15"
+  },
+  "pinned_packages": 57,
+  "versions": {
+    "pip": "pip 26.3 (python 3.12)",
+    "uv": "uv 0.13.12 (Homebrew 2026-12-01 aarch64-apple-darwin)"
+  },
+  "disk_free_gb_at_start": 153.4,
+  "network_probes": [
+    {
+      "at": "12:32:30",
+      "mb_per_s": 9.9,
+      "seconds": 3.76
+    },
+    {
+      "at": "12:35:43",
+      "mb_per_s": 8.2,
+      "seconds": 4.54
+    },
+    {
+      "at": "12:37:29",
+      "mb_per_s": 4.7,
+      "seconds": 7.92
+    },
+    {
+      "at": "12:40:37",
+      "mb_per_s": 5.5,
+      "seconds": 6.77
+    },
+    {
+      "at": "12:44:47",
+      "mb_per_s": 4.9,
+      "seconds": 7.58
+    },
+    {
+      "at": "12:46:53",
+      "mb_per_s": 6.7,
+      "seconds": 5.6
+    },
+    {
+      "at": "12:52:12",
+      "mb_per_s": 7.6,
+      "seconds": 4.92
+    },
+    {
+      "at": "13:08:29",
+      "mb_per_s": 0.2,
+      "seconds": 219.0
+    }
+  ],
+  "volumes": {
+    "uv_cache_install_py": {
+      "path": "./.work/uv-cache",
+      "device_id": "16777233",
+      "mount": "/System/Volumes/Data"
+    },
+    "uv_cache_this_script": {
+      "path": "./.work/deep/uv-cache",
+      "device_id": "16777233",
+      "mount": "/System/Volumes/Data"
+    },
+    "venv": {
+      "path": "./.work/deep",
+      "device_id": "16777233",
+      "mount": "/System/Volumes/Data"
+    },
+    "tmpdir_for_no_cache": {
+      "path": "/var/folders/ys/0nmhbm1j4kb9xj2rcxc5y_v00000gn/T",
+      "device_id": "16777233",
+      "mount": "/System/Volumes/Data"
+    },
+    "all_same_device": true
+  },
+  "venv_create": {
+    "python -m venv (bootstraps pip)": {
+      "cmd": "\"~/.local/bin/python3.12\" -m venv \"./.work/deep/venv\"",
+      "median_s": 5.607,
+      "runs_s": [
+        10.381,
+        5.607,
+        3.43
+      ]
+    },
+    "uv venv": {
+      "cmd": "uv venv -q --python \"~/.local/bin/python3.12\" \"./.work/deep/venv\"",
+      "median_s": 0.031,
+      "runs_s": [
+        0.031,
+        0.037,
+        0.029
+      ]
+    }
+  },
+  "original_cold_rerun": {
+    "pip_cold": {
+      "cmd": "\"~/.local/bin/python3.12\" -m venv \"./.work/deep/venv\" && \"./.work/deep/venv/bin/pip\" install -q --disable-pip-version-check --no-cache-dir -r \"./.work/pinned.txt\"",
+      "median_s": 59.693,
+      "runs_s": [
+        74.477,
+        59.693,
+        50.052
+      ]
+    },
+    "uv_cold": {
+      "cmd": "uv venv -q --python \"~/.local/bin/python3.12\" \"./.work/deep/venv\" && uv pip install -q --no-cache --python \"./.work/deep/venv/bin/python\" -r \"./.work/pinned.txt\"",
+      "median_s": 31.075,
+      "runs_s": [
+        27.856,
+        31.075,
+        36.683
+      ]
+    }
+  },
+  "cold_network": {
+    "pip_default": {
+      "cmd": "\"~/.local/bin/python3.12\" -m venv \"./.work/deep/venv\" && \"./.work/deep/venv/bin/pip\" install --disable-pip-version-check -r \"./.work/pinned.txt\" -v --no-cache-dir",
+      "median_s": 57.919,
+      "runs_s": [
+        57.919,
+        57.239,
+        63.039
+      ],
+      "phases": {
+        "startup": {
+          "median_s": 2.773,
+          "runs_s": [
+            4.894,
+            2.442,
+            2.773
+          ]
+        },
+        "resolve": {
+          "median_s": 3.69,
+          "runs_s": [
+            3.63,
+            3.69,
+            3.908
+          ]
+        },
+        "download": {
+          "median_s": 35.943,
+          "runs_s": [
+            35.943,
+            34.298,
+            40.281
+          ]
+        },
+        "install": {
+          "median_s": 15.803,
+          "runs_s": [
+            13.215,
+            16.51,
+            15.803
+          ]
+        },
+        "other": {
+          "median_s": 0.273,
+          "runs_s": [
+            0.237,
+            0.3,
+            0.273
+          ]
+        }
+      }
+    },
+    "uv_default": {
+      "cmd": "uv venv -q --python \"~/.local/bin/python3.12\" \"./.work/deep/venv\" && uv pip install --python \"./.work/deep/venv/bin/python\" -r \"./.work/pinned.txt\" --no-cache",
+      "median_s": 33.586,
+      "runs_s": [
+        36.241,
+        33.586,
+        32.902
+      ],
+      "phases": {
+        "startup": {
+          "median_s": 0.104,
+          "runs_s": [
+            0.091,
+            0.12,
+            0.104
+          ]
+        },
+        "resolve": {
+          "median_s": 1.9,
+          "runs_s": [
+            1.9,
+            2.06,
+            1.62
+          ]
+        },
+        "download+unpack": {
+          "median_s": 30.48,
+          "runs_s": [
+            32.98,
+            30.48,
+            29.97
+          ]
+        },
+        "link": {
+          "median_s": 0.211,
+          "runs_s": [
+            0.419,
+            0.194,
+            0.211
+          ]
+        },
+        "other": {
+          "median_s": 0.851,
+          "runs_s": [
+            0.851,
+            0.732,
+            0.998
+          ]
+        }
+      }
+    },
+    "pip_no_compile": {
+      "cmd": "\"~/.local/bin/python3.12\" -m venv \"./.work/deep/venv\" && \"./.work/deep/venv/bin/pip\" install --disable-pip-version-check -r \"./.work/pinned.txt\" -v --no-cache-dir --no-compile",
+      "median_s": 43.447,
+      "runs_s": [
+        42.906,
+        43.447,
+        47.799
+      ],
+      "phases": {
+        "startup": {
+          "median_s": 3.021,
+          "runs_s": [
+            2.532,
+            3.021,
+            3.36
+          ]
+        },
+        "resolve": {
+          "median_s": 4.778,
+          "runs_s": [
+            3.801,
+            4.778,
+            6.357
+          ]
+        },
+        "download": {
+          "median_s": 32.964,
+          "runs_s": [
+            32.964,
+            32.122,
+            34.816
+          ]
+        },
+        "install": {
+          "median_s": 3.311,
+          "runs_s": [
+            3.373,
+            3.311,
+            2.96
+          ]
+        },
+        "other": {
+          "median_s": 0.236,
+          "runs_s": [
+            0.236,
+            0.216,
+            0.308
+          ]
+        }
+      }
+    },
+    "uv_compile_bytecode": {
+      "cmd": "uv venv -q --python \"~/.local/bin/python3.12\" \"./.work/deep/venv\" && uv pip install --python \"./.work/deep/venv/bin/python\" -r \"./.work/pinned.txt\" --no-cache --compile-bytecode",
+      "median_s": 38.882,
+      "runs_s": [
+        38.882,
+        39.861,
+        38.498
+      ],
+      "phases": {
+        "startup": {
+          "median_s": 0.076,
+          "runs_s": [
+            0.066,
+            0.076,
+            0.103
+          ]
+        },
+        "resolve": {
+          "median_s": 0.827,
+          "runs_s": [
+            0.477,
+            0.827,
+            2.46
+          ]
+        },
+        "download+unpack": {
+          "median_s": 33.34,
+          "runs_s": [
+            34.29,
+            33.34,
+            30.21
+          ]
+        },
+        "link": {
+          "median_s": 0.197,
+          "runs_s": [
+            0.197,
+            0.211,
+            0.181
+          ]
+        },
+        "bytecode": {
+          "median_s": 4.49,
+          "runs_s": [
+            3.14,
+            4.49,
+            4.7
+          ]
+        },
+        "other": {
+          "median_s": 0.844,
+          "runs_s": [
+            0.711,
+            0.918,
+            0.844
+          ]
+        }
+      }
+    }
+  },
+  "concurrent_downloads_cold": {
+    "default (50)": {
+      "same_as": "cold_network.uv_default"
+    },
+    "1": {
+      "cmd": "uv venv -q --python \"~/.local/bin/python3.12\" \"./.work/deep/venv\" && uv pip install --python \"./.work/deep/venv/bin/python\" -r \"./.work/pinned.txt\" --no-cache",
+      "median_s": 36.322,
+      "runs_s": [
+        37.238,
+        35.208,
+        36.322
+      ],
+      "phases": {
+        "startup": {
+          "median_s": 0.217,
+          "runs_s": [
+            0.195,
+            0.217,
+            0.249
+          ]
+        },
+        "resolve": {
+          "median_s": 3.33,
+          "runs_s": [
+            3.33,
+            3.57,
+            2.0
+          ]
+        },
+        "download+unpack": {
+          "median_s": 32.81,
+          "runs_s": [
+            32.81,
+            30.46,
+            32.92
+          ]
+        },
+        "link": {
+          "median_s": 0.197,
+          "runs_s": [
+            0.169,
+            0.197,
+            0.293
+          ]
+        },
+        "other": {
+          "median_s": 0.764,
+          "runs_s": [
+            0.734,
+            0.764,
+            0.86
+          ]
+        }
+      }
+    },
+    "8": {
+      "cmd": "uv venv -q --python \"~/.local/bin/python3.12\" \"./.work/deep/venv\" && uv pip install --python \"./.work/deep/venv/bin/python\" -r \"./.work/pinned.txt\" --no-cache",
+      "median_s": 32.761,
+      "runs_s": [
+        29.78,
+        32.761,
+        33.321
+      ],
+      "phases": {
+        "startup": {
+          "median_s": 0.141,
+          "runs_s": [
+            0.141,
+            0.13,
+            0.252
+          ]
+        },
+        "resolve": {
+          "median_s": 0.973,
+          "runs_s": [
+            0.973,
+            0.885,
+            0.991
+          ]
+        },
+        "download+unpack": {
+          "median_s": 30.62,
+          "runs_s": [
+            27.75,
+            30.62,
+            31.12
+          ]
+        },
+        "link": {
+          "median_s": 0.194,
+          "runs_s": [
+            0.189,
+            0.194,
+            0.203
+          ]
+        },
+        "other": {
+          "median_s": 0.755,
+          "runs_s": [
+            0.727,
+            0.932,
+            0.755
+          ]
+        }
+      }
+    },
+    "200": {
+      "cmd": "uv venv -q --python \"~/.local/bin/python3.12\" \"./.work/deep/venv\" && uv pip install --python \"./.work/deep/venv/bin/python\" -r \"./.work/pinned.txt\" --no-cache",
+      "median_s": 33.565,
+      "runs_s": [
+        33.565,
+        36.587,
+        30.07
+      ],
+      "phases": {
+        "startup": {
+          "median_s": 0.139,
+          "runs_s": [
+            0.202,
+            0.109,
+            0.139
+          ]
+        },
+        "resolve": {
+          "median_s": 0.667,
+          "runs_s": [
+            0.667,
+            1.32,
+            0.497
+          ]
+        },
+        "download+unpack": {
+          "median_s": 31.74,
+          "runs_s": [
+            31.74,
+            34.08,
+            28.72
+          ]
+        },
+        "link": {
+          "median_s": 0.195,
+          "runs_s": [
+            0.217,
+            0.195,
+            0.157
+          ]
+        },
+        "other": {
+          "median_s": 0.739,
+          "runs_s": [
+            0.739,
+            0.884,
+            0.557
+          ]
+        }
+      }
+    }
+  },
+  "download_size": {
+    "wheels": 57,
+    "total_mb": 172.2,
+    "largest": [
+      {
+        "wheel": "polars_runtime_32-2.2.0-cp311-abi3-macosx_11_0_arm64.whl",
+        "mb": 45.6
+      },
+      {
+        "wheel": "pyarrow-26.0.1-cp312-cp312-macosx_12_0_arm64.whl",
+        "mb": 37.3
+      },
+      {
+        "wheel": "duckdb-2.0.1-cp312-abi3-macosx_11_0_arm64.whl",
+        "mb": 18.0
+      },
+      {
+        "wheel": "ty-1.4.0-py3-none-macosx_11_0_arm64.whl",
+        "mb": 15.0
+      },
+      {
+        "wheel": "mypy-2.4.1-cp312-cp312-macosx_11_0_arm64.whl",
+        "mb": 14.4
+      },
+      {
+        "wheel": "pandas-3.1.2-cp312-cp312-macosx_11_0_arm64.whl",
+        "mb": 11.2
+      },
+      {
+        "wheel": "ruff-0.17.7-py3-none-macosx_11_0_arm64.whl",
+        "mb": 9.6
+      },
+      {
+        "wheel": "numpy-2.5.5-cp312-cp312-macosx_14_0_arm64.whl",
+        "mb": 5.5
+      }
+    ],
+    "top8_share": 0.91,
+    "pip_download_once_s": 36.88
+  },
+  "site_packages_pip": {
+    "files": 13278,
+    "pyc_files": 4791,
+    "mb": 623.9
+  },
+  "site_packages_uv": {
+    "files": 8029,
+    "pyc_files": 0,
+    "mb": 518.3
+  },
+  "site_packages_uv_compiled": {
+    "files": 12379,
+    "pyc_files": 4350,
+    "mb": 612.0
+  },
+  "wheelhouse_no_network": {
+    "pip_default": {
+      "cmd": "\"~/.local/bin/python3.12\" -m venv \"./.work/deep/venv\" && \"./.work/deep/venv/bin/pip\" install --disable-pip-version-check -r \"./.work/pinned.txt\" -v --no-cache-dir --no-index --find-links \"./.work/deep/wheels\"",
+      "median_s": 13.015,
+      "runs_s": [
+        13.015,
+        14.369,
+        12.35
+      ],
+      "phases": {
+        "startup": {
+          "median_s": 1.865,
+          "runs_s": [
+            1.875,
+            1.71,
+            1.865
+          ]
+        },
+        "resolve": {
+          "median_s": 0.348,
+          "runs_s": [
+            0.378,
+            0.328,
+            0.348
+          ]
+        },
+        "download": {
+          "median_s": 0.0,
+          "runs_s": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "install": {
+          "median_s": 10.722,
+          "runs_s": [
+            10.722,
+            12.292,
+            10.099
+          ]
+        },
+        "other": {
+          "median_s": 0.039,
+          "runs_s": [
+            0.04,
+            0.039,
+            0.037
+          ]
+        }
+      }
+    },
+    "pip_no_compile": {
+      "cmd": "\"~/.local/bin/python3.12\" -m venv \"./.work/deep/venv\" && \"./.work/deep/venv/bin/pip\" install --disable-pip-version-check -r \"./.work/pinned.txt\" -v --no-cache-dir --no-compile --no-index --find-links \"./.work/deep/wheels\"",
+      "median_s": 4.23,
+      "runs_s": [
+        4.268,
+        4.096,
+        4.23
+      ],
+      "phases": {
+        "startup": {
+          "median_s": 1.831,
+          "runs_s": [
+            1.924,
+            1.831,
+            1.801
+          ]
+        },
+        "resolve": {
+          "median_s": 0.344,
+          "runs_s": [
+            0.364,
+            0.344,
+            0.342
+          ]
+        },
+        "download": {
+          "median_s": 0.0,
+          "runs_s": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "install": {
+          "median_s": 1.946,
+          "runs_s": [
+            1.946,
+            1.888,
+            2.051
+          ]
+        },
+        "other": {
+          "median_s": 0.035,
+          "runs_s": [
+            0.035,
+            0.033,
+            0.036
+          ]
+        }
+      }
+    },
+    "uv_default": {
+      "cmd": "uv venv -q --python \"~/.local/bin/python3.12\" \"./.work/deep/venv\" && uv pip install --python \"./.work/deep/venv/bin/python\" -r \"./.work/pinned.txt\" --no-cache --no-index --find-links \"./.work/deep/wheels\"",
+      "median_s": 1.501,
+      "runs_s": [
+        1.454,
+        1.501,
+        1.526
+      ],
+      "phases": {
+        "startup": {
+          "median_s": 0.05,
+          "runs_s": [
+            0.053,
+            0.05,
+            0.05
+          ]
+        },
+        "resolve": {
+          "median_s": 0.004,
+          "runs_s": [
+            0.005,
+            0.004,
+            0.004
+          ]
+        },
+        "download+unpack": {
+          "median_s": 0.822,
+          "runs_s": [
+            0.785,
+            0.822,
+            0.835
+          ]
+        },
+        "link": {
+          "median_s": 0.172,
+          "runs_s": [
+            0.162,
+            0.172,
+            0.187
+          ]
+        },
+        "other": {
+          "median_s": 0.45,
+          "runs_s": [
+            0.449,
+            0.454,
+            0.45
+          ]
+        }
+      }
+    },
+    "uv_compile_bytecode": {
+      "cmd": "uv venv -q --python \"~/.local/bin/python3.12\" \"./.work/deep/venv\" && uv pip install --python \"./.work/deep/venv/bin/python\" -r \"./.work/pinned.txt\" --no-cache --compile-bytecode --no-index --find-links \"./.work/deep/wheels\"",
+      "median_s": 3.25,
+      "runs_s": [
+        3.25,
+        4.19,
+        3.174
+      ],
+      "phases": {
+        "startup": {
+          "median_s": 0.057,
+          "runs_s": [
+            0.066,
+            0.051,
+            0.057
+          ]
+        },
+        "resolve": {
+          "median_s": 0.005,
+          "runs_s": [
+            0.004,
+            0.006,
+            0.005
+          ]
+        },
+        "download+unpack": {
+          "median_s": 0.845,
+          "runs_s": [
+            0.767,
+            1.19,
+            0.845
+          ]
+        },
+        "link": {
+          "median_s": 0.155,
+          "runs_s": [
+            0.172,
+            0.155,
+            0.154
+          ]
+        },
+        "bytecode": {
+          "median_s": 1.77,
+          "runs_s": [
+            1.77,
+            2.16,
+            1.64
+          ]
+        },
+        "other": {
+          "median_s": 0.473,
+          "runs_s": [
+            0.472,
+            0.628,
+            0.473
+          ]
+        }
+      }
+    }
+  },
+  "lockfile_workflow": {
+    "uv_lock_once_s": 0.68,
+    "locked_packages": 58,
+    "lock_has_every_pin": true,
+    "lock_extras": [
+      "colorama==0.4.6"
+    ],
+    "uv_sync_frozen_cold": {
+      "cmd": "uv sync --frozen --python \"~/.local/bin/python3.12\" --no-cache",
+      "median_s": 33.476,
+      "runs_s": [
+        33.476,
+        36.717,
+        31.072
+      ],
+      "phases": {
+        "startup": {
+          "median_s": 0.052,
+          "runs_s": [
+            0.052,
+            0.043,
+            0.054
+          ]
+        },
+        "download+unpack": {
+          "median_s": 32.73,
+          "runs_s": [
+            32.73,
+            36.09,
+            30.4
+          ]
+        },
+        "link": {
+          "median_s": 0.17,
+          "runs_s": [
+            0.172,
+            0.147,
+            0.17
+          ]
+        },
+        "other": {
+          "median_s": 0.447,
+          "runs_s": [
+            0.522,
+            0.437,
+            0.447
+          ]
+        }
+      }
+    },
+    "synced_set_equals_pinned": true,
+    "sync_venv_python": "home = ~/.local/share/uv/python/cpython-3.12-macos-aarch64-none/bin",
+    "uv_sync_frozen_warm": {
+      "cmd": "uv sync --frozen --python \"~/.local/bin/python3.12\"",
+      "median_s": 0.233,
+      "runs_s": [
+        0.233,
+        0.246,
+        0.207
+      ],
+      "phases": {
+        "startup": {
+          "median_s": 0.013,
+          "runs_s": [
+            0.012,
+            0.013,
+            0.015
+          ]
+        },
+        "link": {
+          "median_s": 0.208,
+          "runs_s": [
+            0.208,
+            0.22,
+            0.178
+          ]
+        },
+        "other": {
+          "median_s": 0.013,
+          "runs_s": [
+            0.013,
+            0.013,
+            0.013
+          ]
+        }
+      }
+    },
+    "pip_cold": {
+      "same_as": "original_cold_rerun.pip_cold"
+    },
+    "pip_warm": {
+      "cmd": "\"~/.local/bin/python3.12\" -m venv \"./.work/deep/venv\" && \"./.work/deep/venv/bin/pip\" install --disable-pip-version-check -r \"./.work/pinned.txt\" -v --cache-dir \"./.work/deep/pip-cache\"",
+      "median_s": 13.762,
+      "runs_s": [
+        14.745,
+        13.63,
+        13.762
+      ],
+      "phases": {
+        "startup": {
+          "median_s": 1.793,
+          "runs_s": [
+            1.909,
+            1.704,
+            1.793
+          ]
+        },
+        "resolve": {
+          "median_s": 2.0,
+          "runs_s": [
+            2.658,
+            2.0,
+            1.93
+          ]
+        },
+        "download": {
+          "median_s": 0.0,
+          "runs_s": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "install": {
+          "median_s": 9.872,
+          "runs_s": [
+            9.998,
+            9.757,
+            9.872
+          ]
+        },
+        "other": {
+          "median_s": 0.17,
+          "runs_s": [
+            0.181,
+            0.17,
+            0.166
+          ]
+        }
+      }
+    },
+    "pip_warm_no_deps": {
+      "cmd": "\"~/.local/bin/python3.12\" -m venv \"./.work/deep/venv\" && \"./.work/deep/venv/bin/pip\" install --disable-pip-version-check -r \"./.work/pinned.txt\" -v --no-deps --cache-dir \"./.work/deep/pip-cache\"",
+      "median_s": 13.857,
+      "runs_s": [
+        13.857,
+        13.397,
+        13.881
+      ],
+      "phases": {
+        "startup": {
+          "median_s": 1.757,
+          "runs_s": [
+            1.711,
+            1.757,
+            1.813
+          ]
+        },
+        "resolve": {
+          "median_s": 1.871,
+          "runs_s": [
+            1.95,
+            1.871,
+            1.807
+          ]
+        },
+        "download": {
+          "median_s": 0.0,
+          "runs_s": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "install": {
+          "median_s": 10.044,
+          "runs_s": [
+            10.044,
+            9.609,
+            10.103
+          ]
+        },
+        "other": {
+          "median_s": 0.159,
+          "runs_s": [
+            0.152,
+            0.161,
+            0.159
+          ]
+        }
+      }
+    }
+  },
+  "link_mode_warm": {
+    "clone": {
+      "cmd": "uv venv -q --python \"~/.local/bin/python3.12\" \"./.work/deep/venv\" && uv pip install --python \"./.work/deep/venv/bin/python\" -r \"./.work/pinned.txt\" --link-mode clone",
+      "median_s": 0.248,
+      "runs_s": [
+        0.69,
+        0.248,
+        0.246
+      ],
+      "phases": {
+        "startup": {
+          "median_s": 0.047,
+          "runs_s": [
+            0.047,
+            0.045,
+            0.079
+          ]
+        },
+        "resolve": {
+          "median_s": 0.004,
+          "runs_s": [
+            0.354,
+            0.003,
+            0.004
+          ]
+        },
+        "link": {
+          "median_s": 0.188,
+          "runs_s": [
+            0.27,
+            0.188,
+            0.153
+          ]
+        },
+        "other": {
+          "median_s": 0.012,
+          "runs_s": [
+            0.019,
+            0.012,
+            0.01
+          ]
+        }
+      }
+    },
+    "hardlink": {
+      "cmd": "uv venv -q --python \"~/.local/bin/python3.12\" \"./.work/deep/venv\" && uv pip install --python \"./.work/deep/venv/bin/python\" -r \"./.work/pinned.txt\" --link-mode hardlink",
+      "median_s": 1.511,
+      "runs_s": [
+        1.511,
+        1.512,
+        1.449
+      ],
+      "phases": {
+        "startup": {
+          "median_s": 0.047,
+          "runs_s": [
+            0.047,
+            0.05,
+            0.046
+          ]
+        },
+        "resolve": {
+          "median_s": 0.004,
+          "runs_s": [
+            0.004,
+            0.004,
+            0.003
+          ]
+        },
+        "link": {
+          "median_s": 1.44,
+          "runs_s": [
+            1.44,
+            1.44,
+            1.39
+          ]
+        },
+        "other": {
+          "median_s": 0.018,
+          "runs_s": [
+            0.021,
+            0.018,
+            0.01
+          ]
+        }
+      }
+    },
+    "copy": {
+      "cmd": "uv venv -q --python \"~/.local/bin/python3.12\" \"./.work/deep/venv\" && uv pip install --python \"./.work/deep/venv/bin/python\" -r \"./.work/pinned.txt\" --link-mode copy",
+      "median_s": 1.737,
+      "runs_s": [
+        1.767,
+        1.737,
+        1.727
+      ],
+      "phases": {
+        "startup": {
+          "median_s": 0.047,
+          "runs_s": [
+            0.048,
+            0.047,
+            0.047
+          ]
+        },
+        "resolve": {
+          "median_s": 0.003,
+          "runs_s": [
+            0.003,
+            0.003,
+            0.003
+          ]
+        },
+        "link": {
+          "median_s": 1.67,
+          "runs_s": [
+            1.7,
+            1.67,
+            1.66
+          ]
+        },
+        "other": {
+          "median_s": 0.017,
+          "runs_s": [
+            0.016,
+            0.017,
+            0.017
+          ]
+        }
+      }
+    },
+    "clone+compile-bytecode": {
+      "cmd": "uv venv -q --python \"~/.local/bin/python3.12\" \"./.work/deep/venv\" && uv pip install --python \"./.work/deep/venv/bin/python\" -r \"./.work/pinned.txt\" --link-mode clone --compile-bytecode",
+      "median_s": 1.985,
+      "runs_s": [
+        2.055,
+        1.985,
+        1.983
+      ],
+      "phases": {
+        "startup": {
+          "median_s": 0.047,
+          "runs_s": [
+            0.049,
+            0.047,
+            0.045
+          ]
+        },
+        "resolve": {
+          "median_s": 0.003,
+          "runs_s": [
+            0.003,
+            0.004,
+            0.003
+          ]
+        },
+        "link": {
+          "median_s": 0.208,
+          "runs_s": [
+            0.239,
+            0.179,
+            0.208
+          ]
+        },
+        "bytecode": {
+          "median_s": 1.74,
+          "runs_s": [
+            1.75,
+            1.74,
+            1.71
+          ]
+        },
+        "other": {
+          "median_s": 0.015,
+          "runs_s": [
+            0.014,
+            0.015,
+            0.017
+          ]
+        }
+      }
+    }
+  }
+}

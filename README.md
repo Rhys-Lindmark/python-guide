@@ -6,7 +6,8 @@ Live page: **https://ai.rhyslindmark.com/python**
 | Job | 2019 stack | 2026 stack | Speedup |
 |---|---|---|---|
 | Lock 57 packages | pip-tools 7.1 s | uv 0.69 s | 10× |
-| Fresh install, no cache | pip 30 s | uv 7.4 s | 4× |
+| Fresh install, no cache, over Wi-Fi | pip 30 s | uv 7.4 s | 4× |
+| Install from wheels already on disk | pip 13.0 s | uv 1.5 s | 8.7× |
 | Reinstall from cache | pip 19 s | uv 0.32 s | 59× |
 | Lint + format pandas (711k lines) | black + isort + flake8 30 s | ruff 0.65 s | 45× |
 | Type-check rich (39k lines), cold | mypy 1.25 s | ty 0.13 s | 10× |
@@ -29,6 +30,7 @@ Measured on the two sample apps by `bench/differences.py` (raw output in
 | 11 bad requests accepted | 4 (7.9 stored as 7, "ada@" taken as an email) | 1 (`user_id: true` stored as 1; strict mode rejects it) |
 | Rejections that echo the bad value | 0 of 7 | 10 of 10 |
 | sha256 hashes in the lockfile | 0 (pip-compile defaults) | 182 (uv.lock) |
+| Fresh copy to passing tests, package cache filled | 4 commands, 20.6 s | `uv run pytest`, 2.3 s |
 
 The 2019 code has no type hints, as was typical, and mypy skips functions
 without hints by default; hints would close part of that gap.
@@ -52,6 +54,27 @@ foundation under MIT ([Amazon](https://www.aboutamazon.com/news/company-news/aws
 Everything on the page is still permissively licensed. The 2019 stack was 11
 volunteer-run, 3 foundation and 1 company tool; the 2026 stack is 5 big-tech
 owned, 4 VC-backed, 5 volunteer and 1 foundation.
+
+## How far it has spread
+
+`bench/adoption.py` (raw rows in [`results/adoption.json`](results/adoption.json),
+measured 2026-12-15): uv's share of all PyPI downloads went from 13.8% (Dec 2024)
+to 54.2% (Nov 2026), passing pip in Sep 2026; CI inflates uv (on 2026-11-18, for
+the top 10 packages, uv was 42% of all downloads but 31% of non-CI ones). Of
+repos with any lint setup, 70% (top 1,000 PyPI packages, 823 repos) and 82%
+(500 random active repos) use ruff; of repos with any lockfile, 79% and 84% use
+uv.lock. Yet 77% of active repos have no lockfile and 64% no lint config, and
+mypy is still the most configured type checker.
+
+## Why the cold install is "only" 4×
+
+`bench/install_deep.py` ([`results/install_deep.json`](results/install_deep.json))
+splits installs into phases: a cold install is mostly downloading 172 MB of
+wheels, so it measures the connection (the same pair on slower Wi-Fi a day later:
+60 s vs 31 s, 1.9×). With the wheels on disk, uv is 8.7× faster (13.0 s vs
+1.5 s); two thirds of pip's local time is writing .pyc files, which uv skips by
+default. No uv setting sped up the cold install. Warm cache, `uv sync --frozen`
+takes 0.23 s.
 
 ## What's here
 

@@ -10,18 +10,20 @@
 3. lockfile:  what each lockfile pins and whether it can be verified.
 4. layers:    what each tool is built on, read from installed packages: declared dependencies,
               and what compiled code ships in them (Rust, C++, Cython, mypyc).
-5. setup:     commands and seconds from a fresh copy to passing tests, empty caches.
+5. setup:     commands and seconds from a fresh copy to passing tests, package cache already filled.
 """
 
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
-from common import ROOT, save, timed
+from common import ROOT, save
 
 EX = ROOT / "examples"
 OLD, NEW = EX / "old-2019", EX / "new-2026"
@@ -271,7 +273,7 @@ def layers() -> dict:
 
 
 def setup() -> dict:
-    """Fresh copy of each app to passing tests, with empty package caches."""
+    """Fresh copy of each app to passing tests, package cache already filled."""
     work = Path(tempfile.mkdtemp(prefix="python-guide-setup-"))
     py312 = shutil.which("python3.12")
     old_steps = [[py312, "-m", "venv", ".venv"],
@@ -281,20 +283,30 @@ def setup() -> dict:
                  [".venv/bin/pytest", "-q", "-p", "no:cacheprovider"]]
     new_steps = [["uv", "run", "-q", "pytest", "-q", "-p", "no:cacheprovider"]]
 
-    def once(side: str, src: Path, steps: list[list[str]], env: dict) -> None:
+    def once(side: str, src: Path, steps: list[list[str]], env: dict) -> float:
+        # The package cache is kept between runs (filled by one untimed run first): a cold
+        # cache measures the network, not the tools (see results/install_deep.json).
         d = work / side
         shutil.rmtree(d, ignore_errors=True)
-        shutil.rmtree(work / "cache", ignore_errors=True)
         shutil.copytree(src, d, ignore=IGNORE)
+        t0 = time.perf_counter()
         for s in steps:
             subprocess.run(s, cwd=d, check=True, capture_output=True,
-                           env={**__import__("os").environ, **env})
+                           env={**os.environ, **env})
+        return time.perf_counter() - t0
 
-    pip_env = {"PIP_CACHE_DIR": str(work / "cache"), "PIP_DISABLE_PIP_VERSION_CHECK": "1"}
-    uv_env = {"UV_CACHE_DIR": str(work / "cache"), "UV_PYTHON_DOWNLOADS": "never",
+    def runs(side: str, src: Path, steps: list[list[str]], env: dict) -> dict:
+        times = [round(once(side, src, steps, env), 3) for _ in range(3)]
+        print(f"  {side}: {times}")
+        return {"median_s": sorted(times)[1], "runs_s": times}
+
+    pip_env = {"PIP_CACHE_DIR": str(work / "pip-cache"), "PIP_DISABLE_PIP_VERSION_CHECK": "1"}
+    uv_env = {"UV_CACHE_DIR": str(work / "uv-cache"), "UV_PYTHON_DOWNLOADS": "never",
               "VIRTUAL_ENV": ""}
-    old = timed(lambda: once("old", OLD, old_steps, pip_env), runs=3)
-    new = timed(lambda: once("new", NEW, new_steps, uv_env), runs=3)
+    once("old", OLD, old_steps, pip_env)  # untimed: fill the caches
+    once("new", NEW, new_steps, uv_env)
+    old = runs("old", OLD, old_steps, pip_env)
+    new = runs("new", NEW, new_steps, uv_env)
     shutil.rmtree(work)
     return {"old": {"commands": [" ".join(Path(s[0]).name if i == 0 and s[0] == py312 else x
                                           for i, x in enumerate(s)) for s in old_steps],
