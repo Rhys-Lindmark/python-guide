@@ -1,6 +1,6 @@
 # Python in 2026, benchmarked
 
-Markdown version of https://ai.rhyslindmark.com/python. Source: https://github.com/Rhys-Lindmark/python-guide
+Markdown version of https://ai.rhyslindmark.com/python. Source: https://github.com/Rhys-Lindmark/python-guide · Data: https://github.com/Rhys-Lindmark/python-guide/tree/main/results
 
 The 2019 Python stack and the 2026 stack, run on the same jobs on one laptop.
 Live page: **https://ai.rhyslindmark.com/python**
